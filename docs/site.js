@@ -17,16 +17,16 @@ document.addEventListener('keydown', event => {
     toggle.focus();
   }
 });
-const navObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    for (const link of all('#menu a')) {
-      if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
+const sections = all('main > section');
+const navObserver = new IntersectionObserver(() => {
+  // Two sections can overlap the observation area when scrolling back up.
+  const current = sections.find(section => section.getBoundingClientRect().bottom > innerHeight * .15);
+  for (const link of all('#menu a')) {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
   }
 }, {rootMargin:'-15% 0px -55% 0px'});
-all('main > section').forEach(section => navObserver.observe(section));
+sections.forEach(section => navObserver.observe(section));
 
 // Highlight gallery
 const slides = all('.gallery article');
@@ -50,6 +50,7 @@ showSlide(0);
 one('#prev').onclick = () => showSlide(current - 1);
 one('#next').onclick = () => showSlide(current + 1);
 one('#highlights').onkeydown = event => {
+  if (!event.target.closest('.controls, .dots')) return;
   if (event.key === 'ArrowLeft') showSlide(current - 1);
   if (event.key === 'ArrowRight') showSlide(current + 1);
 };
@@ -62,6 +63,15 @@ one('.gallery').ontouchend = event => {
   if (Math.abs(dx) > Math.max(42, Math.abs(dy))) showSlide(current + Math.sign(dx));
   touch = null;
 };
+
+const wordButtons = all('.word-map button');
+wordButtons.forEach(button => button.onclick = () => {
+  for (const word of wordButtons) {
+    const selected = word === button;
+    word.setAttribute('aria-pressed', selected);
+    document.getElementById(word.getAttribute('aria-controls')).hidden = !selected;
+  }
+});
 
 // Example transcript and optional in-browser Korean speech
 const listen = one('#listen');
@@ -160,19 +170,13 @@ new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting && playing) stop();
 }).observe(one('.window'));
 
-const examples = all('.samples button');
-examples.forEach((button,index) => button.onclick = () => {
-  examples.forEach(b => b.setAttribute('aria-pressed',b === button));
-  all('.sheet article').forEach((article,i) => article.hidden = i !== index);
-});
-
 // Each chapter has a reading interval on either side of its transition.
 // Use native scrolling, including for keyboard and touch navigation.
 const features = one('#features');
 const tour = one('.tour');
 const scenes = all('.scenes article');
 const steps = all('.steps button');
-const screens = all('.screen');
+const screens = all('.scenes .screen');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const clamp = n => Math.min(1, Math.max(0, n));
 const smooth = n => n*n*(3 - 2*n);
@@ -258,16 +262,20 @@ const zoom = one('#zoom');
 const zoomBody = one('.zoom-body');
 const zoomButton = one('.zoom-body button');
 const zoomImage = one('.zoom-body img');
-screens.forEach((screen,i) => screen.onclick = () => {
+function openZoom(screen, title) {
   const image = screen.querySelector('img');
   zoomImage.src = image.src;
   zoomImage.alt = image.alt;
+  zoomButton.style.setProperty('--ratio', image.getAttribute('width') / image.getAttribute('height'));
   zoomButton.setAttribute('aria-pressed','false');
   zoomButton.setAttribute('aria-label','화면 확대');
-  one('.zoom-bar strong').textContent = 'KookaburraMe · ' + steps[i].textContent;
+  one('.zoom-bar strong').textContent = 'KookaburraMe · ' + title;
   zoom.showModal();
   zoomBody.scrollTo(0,0);
-});
+}
+screens.forEach((screen,i) => screen.onclick = () => openZoom(screen, steps[i].textContent));
+const wordScreen = one('.recording .screen');
+wordScreen.onclick = () => openZoom(wordScreen, wordScreen.dataset.title);
 one('.zoom-bar .close').onclick = () => zoom.close();
 zoomBody.onclick = event => { if (event.target === zoomBody) zoom.close(); };
 zoomButton.onclick = event => {
