@@ -113,6 +113,34 @@
       </div>
       <div class="zoom-body"><button aria-label="화면 확대" aria-pressed="false"><img alt=""></button></div>
     </dialog>
+    <section class="local-ai" id="on-device" aria-labelledby="local-title">
+      <div class="silicon" aria-hidden="true">
+        <svg viewBox="0 0 800 190" fill="none">
+          <defs>
+            <linearGradient id="pulse" x1="0" x2="1">
+              <stop stop-color="#62c6ff" stop-opacity="0"/>
+              <stop offset=".52" stop-color="#568bff"/>
+              <stop offset="1" stop-color="#c3a6ff"/>
+            </linearGradient>
+            <g id="traces" stroke="url(#pulse)" stroke-width="1.4">
+              <path d="M65 2H240L293 55H345"/>
+              <path d="M40 32H238L277 71H345"/>
+              <path d="M5 61H216L242 87H345"/>
+              <path d="M5 129H216L242 103H345"/>
+              <path d="M40 158H238L277 119H345"/>
+              <path d="M65 188H240L293 135H345"/>
+            </g>
+          </defs>
+          <g opacity=".4"><use href="#traces"/><use href="#traces" transform="translate(800) scale(-1 1)"/></g>
+          <g class="signals"><use href="#traces"/><use href="#traces" transform="translate(800) scale(-1 1)"/></g>
+        </svg>
+        <div class="processor"><svg viewBox="0 0 24 24"><use href="#wave"/></svg></div>
+      </div>
+      <div class="wrap">
+        <h2 id="local-title">토큰 걱정 없이,<br><span class="gradient">나의 기기 내에서.</span></h2>
+        <p>긴 회의를 전사하고 요약을 다시 만들어도 <strong>토큰 사용량에 따른 추가 요금은 없어요.</strong> 모델을 한 번 설치하면 녹음을 외부 서버에 보내지 않고 내 Mac에서 오프라인으로 처리할 수 있어요.</p>
+      </div>
+    </section>
     <section class="highlights block" id="highlights" aria-labelledby="features-title">
       <div class="wrap">
         <div class="row">
