@@ -22,6 +22,7 @@
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2.3 8 3.5L20 11q1.6 1 0 2L8 20.5Q6 21.7 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="watch-icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4m4-10v3M12 9v3l2 1"/></symbol>
     <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
   </svg>
   <header>
@@ -64,6 +65,10 @@
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="5" width="25" height="18" rx="2"/><path d="M1 26h30m-17-3h4"/></svg>
             <span><small data-i18n="macStore">Mac용 · 출시 예정</small>Mac App Store</span>
           </a>
+          <a id="watch-store" href="#download">
+            <svg aria-hidden="true"><use href="#watch-icon"/></svg>
+            <span><small data-i18n="watchStore">Apple Watch용 · 출시 예정</small>App Store</span>
+          </a>
         </div>
         <a class="guide-link" href="./guide.html"><span data-i18n="deviceGuide">기기별 기능 가이드</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <dialog id="release" aria-labelledby="release-title">
@@ -84,7 +89,7 @@
             <li data-i18n="phoneRead"><strong>이동 중에도 전사문 확인.</strong> iPhone의 최근 녹음에서 ‘전사 보기’를 누르세요. 한 번 받아 둔 전사문은 Mac과 연결이 끊겨도 읽을 수 있어요.</li>
           </ol>
           <a class="guide-link" href="./guide.html#iphone"><span data-i18n="iphoneGuide">iPhone 사용법</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="watch" href="./guide.html#watch"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4m4-10v3M12 9v3l2 1"/></svg><span data-i18n="watch">Apple Watch 앱</span> <span data-i18n="comingSoon">출시 예정</span></a>
+          <a class="watch" href="./guide.html#watch"><svg aria-hidden="true"><use href="#watch-icon"/></svg><span data-i18n="watch">Apple Watch 앱</span> <span data-i18n="comingSoon">출시 예정</span></a>
           <p data-i18n="watchInfo" class="watch-note">워치에서 녹음하면 파일이 iPhone을 거쳐 Mac까지 자동으로 전달될 예정이에요.</p>
         </div>
         <figure class="phone-example">
@@ -437,7 +442,7 @@
       <details><summary data-i18n="projectQuestion">회의가 여러 번 이어져도 할 일을 모아 볼 수 있나요?</summary><p data-i18n="projectAnswer">같은 프로젝트에 녹음을 모으면 대시보드에서 최근 결정과 검토할 AI 제안을 확인할 수 있어요. 할 일의 담당자와 기한을 지정하거나, 다른 회의에서 나온 <a href="#follow-up">답변을 기존 질문에 연결</a>할 수도 있어요. 자동 요약의 기본 형식은 일반 요약이에요. 회의용으로 바꾸거나 실험 기능인 유형 자동 판정을 선택할 수 있습니다.</p></details>
       <details><summary data-i18n="exportQuestion">Gmail이나 Notion으로 보내려면 무엇이 필요한가요?</summary><p data-i18n="exportAnswer">현재 개발 버전은 처음 연결할 때 Gmail에 Google Cloud 데스크톱 앱용 OAuth 클라이언트 파일이, Notion에 개인 액세스 토큰과 대상 페이지 권한이 필요해요. Gmail은 초안으로 저장하므로 내용을 확인한 뒤 직접 보내세요.</p></details>
       <details><summary data-i18n="reminderQuestion">할 일을 iPhone에서도 확인할 수 있나요?</summary><p data-i18n="reminderAnswer">네. Mac에서 할 일을 선택해 iPhone과 동기화되는 Apple 미리 알림 목록에 등록하세요. 제목과 기한만 전달됩니다. 등록한 항목은 KookaburraMe에서 종료되고 미리 알림에서는 미완료로 남아요. 이후 변경 사항은 두 앱 사이에 동기화되지 않습니다.</p></details>
-      <details id="download"><summary data-i18n="downloadQuestion">앱은 어디에서 다운로드하나요?</summary><p data-i18n="downloadAnswer">iPhone용 App Store와 Mac App Store 출시를 준비하고 있어요. 아직 다운로드할 수 없습니다. 지금은 <a href="./guide.html">기기별 기능 가이드</a>를 읽거나 <a href="#demo">샘플 회의 데모</a>에서 화자별 전사와 AI 요약, 할 일을 체험해 보세요.</p></details>
+      <details id="download"><summary data-i18n="downloadQuestion">앱은 어디에서 다운로드하나요?</summary><p data-i18n="downloadAnswer">iPhone, Mac, Apple Watch용 앱을 App Store에 출시할 예정이에요. 아직 다운로드할 수 없습니다. 지금은 <a href="./guide.html">기기별 기능 가이드</a>를 읽거나 <a href="#demo">샘플 회의 데모</a>에서 화자별 전사와 AI 요약, 할 일을 체험해 보세요.</p></details>
     </section>
   </main>
   <footer>

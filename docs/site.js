@@ -8,9 +8,9 @@ for (const store of all('.actions a[href="#download"]')) {
   store.setAttribute('aria-haspopup', 'dialog');
   store.onclick = event => {
     event.preventDefault();
-    const phone = store.id === 'iphone-store';
-    one('#release-title').textContent = translate(phone ? 'iphoneRelease' : 'macRelease');
-    release.querySelector('a').href = './guide.html#' + (phone ? 'iphone' : 'mac');
+    const device = store.id.replace('-store', '');
+    one('#release-title').textContent = translate(device + 'Release');
+    release.querySelector('a').href = './guide.html#' + device;
     release.showModal();
   };
 }

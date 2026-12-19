@@ -52,7 +52,7 @@ h1 {font-size:clamp(70px,min(8vw,11.5svh),125px);font-weight:700;letter-spacing:
 .headline span,.gradient {color:transparent;background:linear-gradient(105deg,#83b5ff,#b093ff 45%,#f48de6); background-clip:text;-webkit-background-clip:text}
 .intro {margin-top:17px;font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:var(--gray);letter-spacing:-.03em}
 .intro {text-wrap:balance}
-.actions {justify-content:center;gap:14px;margin:clamp(22px,3vh,34px) auto 10px}
+.actions {justify-content:center;flex-wrap:wrap;gap:14px;margin:clamp(22px,3vh,34px) auto 10px}
 .actions a {gap:10px;padding:10px 16px;border:1px solid #909096;border-radius:14px;text-align:left;font-size:20px;line-height:1.2;font-weight:600;background:#101012}
 .actions svg {width:32px;height:32px;stroke-width:1.8}
 .actions small {font-size:12px;color:#d4d4df;font-weight:500;margin-bottom:2px}
