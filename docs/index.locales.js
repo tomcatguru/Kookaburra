@@ -141,7 +141,7 @@ const translations = {
   eraQuote: {"en": "“…<mark>now</mark>, in the age of AI, especially data centers…”", "ja": "「…<mark>今</mark>、AIの時代に、特にデータセンターが…」"},
   openWords: {"en": "Enlarge the word list on Mac", "ja": "Macアプリの単語リストを拡大"},
   words: {"en": "Word list", "ja": "単語リスト"},
-  wordsAlt: {"en": "Mac app showing four expressions linked to the Korean word for “now,” with highlighted examples from recordings and a dictionary below", "ja": "「今」にあたる韓国語の単語を中心に、録音から見つけた4つの表現をつないだMacの画面。下には録音別の用例と辞書の例文を表示"},
+  wordsAlt: {"en": "Mac word list showing four phrases linked to “now” and highlighting the word in excerpts from each recording", "ja": "「今」を中心に録音から見つけた4つの表現をつないだMacの単語一覧。下には「今」を強調した録音ごとの例文を表示"},
   thesaurus: {"en": "Compare words in the thesaurus", "ja": "シソーラスで単語を比較"},
   thesaurusTitle: {"en": "A reveal<br>or a release?", "ja": "「公開」と「発売」は<br>どう違う？"},
   thesaurusInfo: {"en": "You can reveal a product today and start selling it next month. Compare definitions and examples for synonyms, antonyms, and related words in the thesaurus.", "ja": "今日新製品を公開しても、販売開始は来月かもしれません。シソーラスで類義語、反意語、関連語を選んで意味と例文を比べてみましょう。"},

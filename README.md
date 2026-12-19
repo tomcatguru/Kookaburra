@@ -16,6 +16,7 @@ GitHub Pages에서 `main` 브랜치의 `/docs` 폴더를 배포합니다. HTML, 
 ## 언어별 문구 관리
 
 - 기본 언어는 한국어입니다. `docs/i18n.js`가 헤더에서 선택한 언어를 브라우저에 저장하고 두 페이지에 적용합니다.
+- 앱 화면은 `docs/assets/`에 한국어 원본을, `docs/assets/en/`과 `docs/assets/ja/`에 같은 이름의 번역본을 저장합니다. 예를 들어 `data-screenshot="transcript"`를 지정한 이미지는 언어별 `transcript.png`를 표시하며, 이미지를 감싼 원본 링크도 함께 바뀝니다.
 - 한국어 원문은 HTML에 두고, 제품 소개는 `docs/index.locales.js`, 기능 가이드는 `docs/guide.locales.js`에서 같은 키의 영어(`en`)와 일본어(`ja`)를 수정하세요. 자바스크립트에서만 사용하는 문구는 세 언어를 모두 번역 파일에서 관리합니다.
 - 새 문구는 `data-i18n="키"`로 연결합니다. 속성에는 `data-i18n-alt`, `data-i18n-aria-label` 등을 사용합니다. 본문 번역은 링크와 강조가 포함된 HTML이므로 신뢰할 수 있는 정적 문구만 넣고, 이벤트가 연결된 버튼이나 입력란은 번역 범위 밖에 두세요.
 

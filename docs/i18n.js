@@ -2,6 +2,7 @@
 const language = document.querySelector('#language');
 const languageKey = 'kookaburraMe.language';
 const localized = [];
+const screenshots = document.querySelectorAll('img[data-screenshot]');
 
 for (const attribute of ['', 'content', 'alt', 'aria-label', 'aria-roledescription', 'placeholder', 'data-title']) {
   const marker = attribute ? 'data-i18n-' + attribute : 'data-i18n';
@@ -29,6 +30,12 @@ function applyLanguage(value) {
     // Only static, site-authored messages contain inline formatting and links.
     else element.innerHTML = translate(key);
   }
+  const folder = language.value === 'ko' ? './assets/' : './assets/' + language.value + '/';
+  for (const image of screenshots) {
+    image.src = folder + image.dataset.screenshot + '.png';
+    const original = image.closest('a');
+    if (original) original.href = image.src;
+  }
   document.dispatchEvent(new Event('localechange'));
 }
 
@@ -44,6 +51,7 @@ language.onchange = () => {
   try { localStorage.setItem(languageKey, language.value); } catch {}
 };
 restoreLanguage();
+document.documentElement.classList.add('localized');
 language.parentElement.hidden = false;
 window.addEventListener('pageshow', event => {
   if (event.persisted) restoreLanguage();
