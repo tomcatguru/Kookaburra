@@ -33,7 +33,7 @@ const slides = all('.gallery article');
 let current = 0;
 const dots = slides.map((slide, index) => {
   const dot = document.createElement('button');
-  dot.setAttribute('aria-label', slide.querySelector('.eyebrow').textContent);
+  dot.textContent = slide.querySelector('.eyebrow').textContent;
   dot.onclick = () => showSlide(index);
   one('.dots').append(dot);
   return dot;
@@ -64,14 +64,32 @@ one('.gallery').ontouchend = event => {
   touch = null;
 };
 
-const wordButtons = all('.word-map button');
-wordButtons.forEach(button => button.onclick = () => {
-  for (const word of wordButtons) {
-    const selected = word === button;
-    word.setAttribute('aria-pressed', selected);
-    document.getElementById(word.getAttribute('aria-controls')).hidden = !selected;
+one('#phone-full').textContent = all('#phone-speakers span')
+  .map(line => line.textContent).join(' ');
+
+for (const group of all('.word-map, .queries, .phone .switch')) {
+  const buttons = group.querySelectorAll('button');
+  for (const button of buttons) {
+    button.onclick = () => {
+      for (const choice of buttons) {
+        const selected = choice === button;
+        choice.setAttribute('aria-pressed', selected);
+        document.getElementById(choice.getAttribute('aria-controls')).hidden = !selected;
+      }
+    };
   }
-});
+}
+
+const followUp = one('.follow-example');
+const answer = one('#connect-answer');
+const answerState = one('#answer-state');
+const openQuestion = answerState.textContent;
+const connectLabel = answer.textContent;
+answer.onclick = () => {
+  const resolved = followUp.classList.toggle('resolved');
+  answerState.textContent = resolved ? '해결됨 · 공개일 오후 2시 라이브 방송' : openQuestion;
+  answer.textContent = resolved ? '질문 다시 열기' : connectLabel;
+};
 
 // Example transcript and optional in-browser Korean speech
 const listen = one('#listen');
