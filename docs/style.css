@@ -27,7 +27,7 @@ nav {height:calc(var(--nav) - 1px);gap:38px}
 .brand {margin-right:auto;font-size:21px; font-weight:650;letter-spacing:-.018em;gap:10px}
 .brand img {border-radius:24%}
 #menu {gap:34px;font-size:14px;font-weight:500;color:#aaaab0}
-#menu a:is(:hover,[aria-current]),.more:hover,footer a:hover {color:white}
+#menu a:is(:hover,[aria-current]),.guide-link:hover,footer a:hover {color:white}
 .pill {background:#f5f5f7;color:#141417; border-radius:24px; padding:8px 17px; font-size:13px; font-weight:650}
 .pill:hover {background:#dadade}
 #toggle {display:none}
@@ -41,12 +41,19 @@ h1 {font-size:clamp(70px,min(8vw,11.5svh),125px);font-weight:700;letter-spacing:
 .headline span,.gradient {color:transparent;background:linear-gradient(105deg,#83b5ff,#b093ff 45%,#f48de6); background-clip:text;-webkit-background-clip:text}
 .intro {margin-top:17px;font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:var(--gray);letter-spacing:-.03em}
 .intro {text-wrap:balance}
-.actions {justify-content:center;gap:28px;margin-top:32px;font-weight:600;font-size:16px}
-.actions a {gap:7px}
-.primary {background:#724be9; background:linear-gradient(105deg,#564de7,#8341dc);border-radius:32px; padding:16px 25px 16px 22px;box-shadow:inset 0 1px #ffffff47;transition:filter .3s,transform .3s}
-.primary:hover {filter:brightness(1.17); transform:translateY(-2px)}
-.more {color:#d1d1d6;padding:15px 0}
-.more svg {transform:rotate(90deg);width:16px}
+.actions {justify-content:center;gap:14px;margin:clamp(22px,3vh,34px) auto 10px}
+.actions a {gap:10px;padding:10px 16px;border:1px solid #909096;border-radius:14px;text-align:left;font-size:20px;line-height:1.2;font-weight:600;background:#101012}
+.actions svg {width:32px;height:32px;stroke-width:1.8}
+.actions small {font-size:12px;color:#d4d4df;font-weight:500;margin-bottom:2px}
+.actions a:hover {border-color:white;background:#222228}
+.guide-link {display:inline-flex;align-items:center;gap:4px;color:#afa9ff;font-weight:600;font-size:16px;padding:12px 0}
+.guide-link svg {width:15px}
+#release {color:inherit;width:min(90%,390px);background:#1c1c24;padding:30px;border:1px solid #ffffff24;border-radius:24px}
+#release::backdrop {background:#000a}
+#release h2 {font-size:24px}
+#release p {color:#cccbd4;margin:16px 0 24px;line-height:1.6}
+#release form {display:flex;align-items:center;justify-content:center;gap:22px;font-size:15px}
+#release button {padding:10px}
 .block {padding-block:clamp(88px,9vw,150px)}
 h2 {font-size:clamp(42px,4.5vw,72px);line-height:1.17;letter-spacing:-.038em}
 .highlights,.uses {background:#101011}
@@ -163,8 +170,8 @@ h2 {font-size:clamp(42px,4.5vw,72px);line-height:1.17;letter-spacing:-.038em}
 [data-source] {color:#bcbdff;font-size:14px;margin-left:10px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;padding:5px}
 #tasks div {padding:14px 10px}
 #tasks label {gap:12px;cursor:pointer}
-input {accent-color:#835ee9;width:20px;height:20px;cursor:pointer;flex-shrink:0}
-input:checked+span {text-decoration:line-through;color:var(--gray)}
+#tasks input {accent-color:#835ee9;width:20px;height:20px;cursor:pointer;flex-shrink:0}
+#tasks input:checked+span {text-decoration:line-through;color:var(--gray)}
 small {display:block;font-size:14px;color:#bbb}
 .note {font-size:14px;color:var(--gray);line-height:1.65}
 #follow-up {padding-top:clamp(74px,9vw,136px)}
@@ -229,6 +236,11 @@ footer {background:#101011;padding:32px 0;color:var(--gray);font-size:14px}
 @media(min-aspect-ratio:153/100),(min-width:2000px) {
   .hero-art {mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
 }
+@media(min-width:921px) and (max-height:970px) {
+  .hero {padding-block:0 32px}
+  .hero-art {height:clamp(260px,calc(78svh - 275px),480px);width:100%;max-width:max(900px,135svh)}
+  .hero-content {margin-top:-2svh}
+}
 @media(max-width:920px) {
   nav,#menu {gap:16px}
   .wrap {width:90%}
@@ -259,8 +271,12 @@ footer {background:#101011;padding:32px 0;color:var(--gray);font-size:14px}
   .headline span {display:block;margin-top:4px}
   .intro {font-size:16px;line-height:1.6;margin:16px auto 0;max-width:24em}
   .intro br {display:none}
-  .actions {font-size:15px;gap:20px}
-  .primary {padding:14px 18px 14px 15px}
+  .actions {gap:10px}
+  .actions a {font-size:clamp(15px,4.4vw,18px);gap:6px;padding:10px 12px}
+  .actions small {font-size:11px}
+  .actions svg {width:24px;height:24px}
+  .guide-link {font-size:15px}
+  footer {font-size:12px}
   h2 {font-size:clamp(30px,6.9vw,44px)}
   .controls {gap:7px}
   .controls button {width:34px;height:34px;font-size:14px}
@@ -323,7 +339,8 @@ footer {background:#101011;padding:32px 0;color:var(--gray);font-size:14px}
   .brand {font-size:16px}
   nav {gap:8px}
   .pill {padding:7px 10px}
-  .actions {gap:14px;font-size:14px}
+  .actions a {padding:9px 8px}
+  .actions small {font-size:10px}
   .highlights h2 {font-size:25px}
   .switch button {padding:9px 11px}
   .gallery article {padding:22px}
@@ -342,9 +359,10 @@ footer {background:#101011;padding:32px 0;color:var(--gray);font-size:14px}
 .phone-steps li {counter-increment:step;position:relative;padding-left:2.25em;margin-bottom:18px;text-wrap:pretty}
 .phone-steps li:before {content:counter(step,decimal-leading-zero);position:absolute;left:0;color:#afabff;font-weight:650;font-variant-numeric:tabular-nums}
 .phone-steps strong {color:white}
-.watch {display:flex;align-items:center;gap:8px;margin-top:32px;font-size:17px;font-weight:600}
+.watch {display:flex;align-items:center;gap:8px;margin-top:18px;font-size:17px;font-weight:600;width:fit-content}
 .watch svg {width:26px;height:26px;stroke-width:1.6}
 .watch span {font-size:13px;border-radius:22px;color:#d5c1ff;background:#a276ff24;padding:5px 10px}
+.watch-note {margin-top:8px;color:#bcbcc8;font-size:15px;line-height:1.55;max-width:30em;text-wrap:pretty}
 .phone-example {margin:0}
 .phone-example figcaption {margin-top:22px;text-align:center;color:#b8b6cc;font-size:14px}
 .phone {

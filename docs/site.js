@@ -3,6 +3,18 @@ const all = selector => [...document.querySelectorAll(selector)];
 const menu = one('#menu');
 const toggle = one('#toggle');
 
+const release = one('#release');
+for (const store of all('.actions a[href="#download"]')) {
+  store.setAttribute('aria-haspopup', 'dialog');
+  store.onclick = event => {
+    event.preventDefault();
+    const phone = store.id === 'iphone-store';
+    one('#release-title').textContent = phone ? 'iPhone 앱 출시 예정' : 'Mac 앱 출시 예정';
+    release.querySelector('a').href = './guide.html#' + (phone ? 'iphone' : 'mac');
+    release.showModal();
+  };
+}
+
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', open);
   menu.classList.toggle('open', open);
