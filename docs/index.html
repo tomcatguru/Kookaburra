@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KookaburraMe — Mac과 iPhone을 위한 AI 녹음 앱</title>
+  <meta name="description" content="회의, 강의, 인터뷰를 iPhone과 Mac으로 녹음하세요. KookaburraMe가 내 Mac에서 화자별로 대화를 기록하고 AI로 결정 사항과 할 일을 정리합니다.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="KookaburraMe — 대화에 집중하세요. 기록은 맡기세요.">
+  <meta property="og:description" content="녹음부터 화자별 전사, AI 요약까지. 샘플 회의로 직접 체험해 보세요.">
+  <meta property="og:image" content="https://tomcatguru.github.io/Kookaburra/assets/sound.jpg">
+  <meta property="og:image:alt" content="KookaburraMe 녹음 앱">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2.3 8 3.5L20 11q1.6 1 0 2L8 20.5Q6 21.7 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="주 메뉴">
+      <a class="brand" href="#overview"><img src="./assets/icon.png" alt="" width="32" height="32">KookaburraMe</a>
+      <div id="menu">
+        <a href="#overview">개요</a>
+        <a href="#features">주요 기능</a>
+        <a href="#uses">활용법</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </div>
+      <a class="pill" href="#demo">데모 체험하기</a>
+      <button id="toggle" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="product">
+      <img class="hero-art" src="./assets/sound.jpg" width="2022" height="778" fetchpriority="high" alt="푸른빛과 보랏빛 음파 사이에 떠 있는 쿠카부라 새 아이콘">
+      <div class="hero-content">
+        <h1 id="product">KookaburraMe</h1>
+        <p class="headline">대화에 집중하세요. <span>기록은 맡기세요.</span></p>
+        <p class="intro">iPhone과 Mac에서 녹음하고, <br>내 Mac에서 화자별 전사와 AI 요약까지.</p>
+        <div class="actions">
+          <a class="primary" href="#demo"><svg aria-hidden="true"><use href="#play"/></svg>데모 체험하기</a>
+          <a class="more" href="#features">주요 기능 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="highlights block" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="row">
+          <h2 id="features-title">주요 기능 한눈에 보기.</h2>
+          <div class="controls">
+            <button aria-label="이전 기능" id="prev"><svg><use href="#arrow"/></svg></button>
+            <button aria-label="다음 기능" id="next"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="gallery" aria-label="주요 기능" aria-roledescription="슬라이드" role="group">
+          <article>
+            <img src="./assets/meeting.jpg" loading="lazy" alt="테이블 위에 휴대폰을 두고 상대의 이야기를 듣는 사람">
+            <div><p class="eyebrow">iPhone 녹음</p><h3>메모는 잠시 잊고,<br>눈을 맞추세요.</h3>
+            <p>iPhone에서 녹음을 마치면 연결된 Mac으로 파일을 자동 전송합니다. 누가 어떤 말을 했는지 Mac에서 글로 다시 읽을 수 있어요.</p></div>
+          </article>
+          <article>
+            <img src="./assets/mac.jpg" loading="lazy" alt="어두운 Mac 화면에 빛나는 음파">
+            <div><p class="eyebrow">온디바이스 AI</p><h3>우리의 대화는<br>내 Mac 안에서.</h3>
+            <p>중요한 인터뷰도, 다음 제품을 논의한 회의도. 필요한 모델을 한 번 설치하면 녹음을 외부 서버에 올리지 않고 Mac에서 전사하고 요약할 수 있습니다.</p></div>
+          </article>
+          <article>
+            <img src="./assets/desk.jpg" loading="lazy" alt="노트북에서 회의 내용을 확인하는 사람">
+            <div><p class="eyebrow">검색과 후속 업무</p><h3>“언제까지였죠?”<br>그 말만 다시 듣기.</h3>
+            <p>회의 전체를 다시 들을 필요가 없어요. 전사문에서 키워드를 검색하거나, AI가 제안한 할 일에서 근거가 된 발언으로 바로 돌아가세요.</p></div>
+          </article>
+        </div>
+        <div class="dots" aria-label="기능 선택" role="group"></div>
+      </div>
+    </section>
+    <section class="block demo wrap" id="demo" aria-labelledby="demo-title">
+      <p class="eyebrow gradient">인터랙티브 데모</p>
+      <h2 id="demo-title">회의가 끝나면,<br>무엇이 남을까요?</h2>
+      <p class="lead">누가, 무엇을, 언제까지 하기로 했을까요?<br> AI 요약과 할 일을 누르고 근거가 된 발언을 찾아보세요.</p>
+      <div class="stage">
+        <div class="window">
+          <div class="bar"><i aria-hidden="true"></i><strong>신제품 출시 회의</strong><span>예시</span></div>
+          <div class="sound">
+            <button id="listen" aria-label="예시 대화 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
+            <div id="spectrum" aria-hidden="true"></div>
+            <span id="counter">0 / 4</span>
+          </div>
+          <div class="switch" role="group" aria-label="예시 결과 보기">
+            <button aria-pressed="true" data-show="script">화자별 전사</button>
+            <button aria-pressed="false" data-show="summary">AI 요약</button>
+            <button aria-pressed="false" data-show="tasks">할 일</button>
+          </div>
+          <div class="panel" id="script">
+            <button class="line"><b>민지</b><span>신제품 공개는 다음 주 금요일로 확정할게요.</span></button>
+            <button class="line"><b>현우</b><span>그럼 제가 수요일까지 소개 영상을 완성할게요.</span></button>
+            <button class="line"><b>수아</b><span>저는 목요일 오전에 뉴스레터를 예약해 둘게요.</span></button>
+            <button class="line"><b>민지</b><span>좋아요. 공개 당일에 라이브 방송도 할까요?</span></button>
+          </div>
+          <div class="panel" id="summary" hidden>
+            <h3>결정 사항</h3>
+            <p>다음 주 금요일에 신제품을 공개합니다. <button data-source="0">근거 발언</button></p>
+            <h3>미결 사항</h3>
+            <p>공개 당일 라이브 방송 진행 여부 <button data-source="3">근거 발언</button></p>
+          </div>
+          <div class="panel" id="tasks" hidden>
+            <h3>출시 준비 <span id="count">0 / 2</span></h3>
+            <div><label><input type="checkbox"><span>소개 영상 완성<small>현우 · 수요일까지</small></span></label><button data-source="1">근거 발언</button></div>
+            <div><label><input type="checkbox"><span>뉴스레터 예약<small>수아 · 목요일 오전</small></span></label><button data-source="2">근거 발언</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="note" aria-live="polite" id="hint">미리 작성한 예시입니다. 재생 버튼을 누르면 발언 순서대로 표시됩니다.</p>
+    </section>
+    <section class="block uses" id="uses" aria-labelledby="use-title">
+      <div class="wrap">
+        <h2 id="use-title">녹음마다 다른,<br>기억하고 싶은 것들.</h2>
+        <div class="samples">
+          <div role="group" aria-label="녹음 유형 선택">
+            <button aria-pressed="true"><strong>회의</strong><span>결정한 일과 남은 질문을 따로 정리해 다음 회의를 이어가세요.</span></button>
+            <button aria-pressed="false"><strong>강의</strong><span>핵심 개념과 예시를 함께 읽고, 어려웠던 부분만 다시 들어보세요.</span></button>
+            <button aria-pressed="false"><strong>인터뷰</strong><span>질문별로 답변을 읽고 인용할 문장을 원래 발언과 대조하세요.</span></button>
+          </div>
+          <div class="sheet" aria-live="polite">
+            <div><svg aria-hidden="true"><use href="#wave"/></svg> AI 요약 예시</div>
+            <article><h3>신제품 출시 회의</h3><b>결정 사항</b><p>다음 주 금요일에 신제품 공개</p><b>미결 사항</b><p>출시일에 라이브 방송을 진행할지 검토</p></article>
+            <article hidden><h3>인지심리학 강의</h3><b>핵심 개념</b><p>간격 효과는 시간을 두고 반복할 때 더 오래 기억하는 현상이다.</p><b>예시</b><p>단어를 하루에 세 번 외우는 대신 사흘에 걸쳐 한 번씩 복습하기</p></article>
+            <article hidden><h3>사진가와의 인터뷰</h3><b>질문</b><p>같은 골목을 매일 촬영한 이유는 무엇인가요?</p><b>답변</b><p>매일 달라지는 빛과 이웃들의 일상을 한 자리에서 담고 싶었다고 답했다.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문.</h2>
+      <details><summary>어떤 기기에서 사용할 수 있나요?</summary><p>현재 개발 버전은 Apple Silicon이 탑재된 macOS 15 이상 Mac을 대상으로 합니다. iPhone용 녹음 앱은 iOS 27 이상에서 Mac과 연결해 사용합니다. 전사와 요약은 Mac에서 처리합니다.</p></details>
+      <details><summary>Mac만 있어도 녹음할 수 있나요?</summary><p>네. 마이크와 Mac에서 재생되는 소리를 따로 또는 함께 녹음할 수 있습니다. 화상 회의에서는 두 입력을 함께 선택해 내 목소리와 상대의 목소리를 모두 담으세요. 처음에는 macOS에서 해당 녹음 권한을 허용해야 합니다.</p></details>
+      <details><summary>iPhone에서 녹음할 때 Mac이 근처에 없으면 어떻게 되나요?</summary><p>녹음은 iPhone에 보관됩니다. 미리 연결한 Mac이 깨어 있고 앱에서 수신을 켠 상태라면 연결이 가능할 때 전송을 다시 시도합니다. iOS의 백그라운드 실행 상태에 따라 iPhone 앱을 다시 열어야 할 수 있습니다.</p></details>
+      <details><summary>인터넷이 없어도 AI 요약이 되나요?</summary><p>네. 처음에는 Mac에 음성 인식과 요약에 필요한 모델을 내려받아야 합니다. 설치 후에는 오프라인에서도 전사와 요약이 가능합니다. Gmail이나 Notion 등 외부 서비스로 내보낼 때는 인터넷 연결이 필요합니다.</p></details>
+      <details><summary>AI가 잘못 알아들은 내용은 수정할 수 있나요?</summary><p>화자별 전사에서 시간을 누르면 그 부분을 다시 들을 수 있습니다. 문장을 수정한 뒤 AI 요약을 다시 만들 수 있어요. 중요한 이름과 기한은 원래 발언과 꼭 비교해 보세요.</p></details>
+      <details><summary>앱은 어디에서 다운로드하나요?</summary><p>아직 공개 다운로드를 준비하고 있습니다. 지금은 <a href="#demo">샘플 회의 데모</a>에서 화자별 전사와 AI 요약, 할 일을 체험해 보세요.</p></details>
+    </section>
+  </main>
+  <footer><div class="wrap row"><span>© KookaburraMe</span><a href="#overview">맨 위로 ↑</a></div></footer>
+</body>
+</html>
