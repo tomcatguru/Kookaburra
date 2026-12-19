@@ -49,7 +49,7 @@ function showSlide(index) {
 showSlide(0);
 one('#prev').onclick = () => showSlide(current - 1);
 one('#next').onclick = () => showSlide(current + 1);
-one('#features').onkeydown = event => {
+one('#highlights').onkeydown = event => {
   if (event.key === 'ArrowLeft') showSlide(current - 1);
   if (event.key === 'ArrowRight') showSlide(current + 1);
 };
@@ -165,3 +165,116 @@ examples.forEach((button,index) => button.onclick = () => {
   examples.forEach(b => b.setAttribute('aria-pressed',b === button));
   all('.sheet article').forEach((article,i) => article.hidden = i !== index);
 });
+
+// Each chapter has a reading interval on either side of its transition.
+// Use native scrolling, including for keyboard and touch navigation.
+const features = one('#features');
+const tour = one('.tour');
+const scenes = all('.scenes article');
+const steps = all('.steps button');
+const screens = all('.screen');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const clamp = n => Math.min(1, Math.max(0, n));
+const smooth = n => n*n*(3 - 2*n);
+const stage = one('.scenes');
+const progressRule = document.createElement('span');
+progressRule.className = 'scene-progress';
+tour.append(progressRule);
+const travel = scenes.length - .6; // finish with space to inspect the final view
+let frame = 0;
+let active = -1;
+let lastProgress;
+let pinned = false;
+
+function measureTour() {
+  const inset = parseFloat(getComputedStyle(tour).top);
+  const distance = features.offsetHeight - tour.offsetHeight;
+  return {start:features.getBoundingClientRect().top - inset, distance};
+}
+
+function renderTour() {
+  frame = 0;
+  if (!pinned) return;
+  const {start,distance} = measureTour();
+  const progress = Math.max(-1, Math.min(travel, -start/distance * travel));
+  if (lastProgress === progress) return;
+  lastProgress = progress;
+  tour.style.setProperty('--progress',clamp(progress/travel));
+  const selected = Math.max(0, Math.round(progress));
+  const entry = smooth(clamp(1 + progress * 1.45));
+
+  if (selected !== active) {
+    active = selected;
+    tour.style.setProperty('--active-tone', 'rgb(' + scenes[active].style.getPropertyValue('--tone') + ')');
+    steps.forEach((button,i) => {
+      button.setAttribute('aria-pressed', i === active);
+      scenes[i].inert = i !== active;
+    });
+  }
+
+  // Scrub the entrance and close-up continuously. Chapter changes finish
+  // even if the reader stops exactly between two scroll positions.
+  const offset = 1 - entry;
+  const focus = smooth(clamp((progress - active - .025) / .29));
+  const detail = [2.4, 2.05, 2.05, 1.79][active];
+  screens[active].style.setProperty('--detail', 1 + (detail - 1) * focus);
+  stage.style.setProperty('--entry', entry);
+  stage.style.setProperty('--rise', (offset * 65) + 'px');
+}
+
+function requestTour() {
+  if (pinned && !frame) frame = requestAnimationFrame(renderTour);
+}
+
+function fitTour() {
+  pinned = motion.matches && innerHeight >= 610;
+  features.classList.toggle('pinned', pinned);
+  // The decorative glow overflows the scene, so measure just its content.
+  if (pinned && stage.offsetHeight + one('.tour-foot').offsetHeight +
+      parseFloat(getComputedStyle(tour).rowGap) + 12 > tour.clientHeight) {
+    pinned = false;
+    features.classList.remove('pinned');
+  }
+  active = -1;
+  lastProgress = undefined;
+  if (pinned) renderTour();
+  else scenes.forEach((scene,i) => {
+    scene.inert = false;
+    screens[i].style.removeProperty('--detail');
+  });
+}
+steps.forEach((step,i) => step.onclick = () => {
+  const {start,distance} = measureTour();
+  window.scrollBy({top:start + distance * i / travel,behavior:'smooth'});
+});
+window.addEventListener('scroll',requestTour,{passive:true});
+window.addEventListener('resize',fitTour);
+window.addEventListener('pageshow',fitTour);
+motion.addEventListener('change',fitTour);
+fitTour();
+
+// Native modal provides focus containment and Escape handling.
+const zoom = one('#zoom');
+const zoomBody = one('.zoom-body');
+const zoomButton = one('.zoom-body button');
+const zoomImage = one('.zoom-body img');
+screens.forEach((screen,i) => screen.onclick = () => {
+  const image = screen.querySelector('img');
+  zoomImage.src = image.src;
+  zoomImage.alt = image.alt;
+  zoomButton.setAttribute('aria-pressed','false');
+  zoomButton.setAttribute('aria-label','화면 확대');
+  one('.zoom-bar strong').textContent = 'KookaburraMe · ' + steps[i].textContent;
+  zoom.showModal();
+  zoomBody.scrollTo(0,0);
+});
+one('.zoom-bar .close').onclick = () => zoom.close();
+zoomBody.onclick = event => { if (event.target === zoomBody) zoom.close(); };
+zoomButton.onclick = event => {
+  const enlarge = zoomButton.getAttribute('aria-pressed') !== 'true';
+  const x = event.detail ? event.offsetX / zoomButton.clientWidth : .5;
+  const y = event.detail ? event.offsetY / zoomButton.clientHeight : .5;
+  zoomButton.setAttribute('aria-pressed',enlarge);
+  zoomButton.setAttribute('aria-label',enlarge ? '화면 축소' : '화면 확대');
+  zoomBody.scrollTo(zoomButton.clientWidth*x - zoomBody.clientWidth/2,zoomButton.clientHeight*y - zoomBody.clientHeight/2);
+};
