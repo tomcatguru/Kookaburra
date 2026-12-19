@@ -74,7 +74,7 @@ kbd {font:inherit;font-size:.9em;letter-spacing:.06em;display:inline-block;backg
   .reader {display:block;padding-bottom:60px}
   #contents {top:var(--nav);border-radius:13px;z-index:2;margin-bottom:28px;box-shadow:0 6px 16px #0005}
   #toc-button {display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;padding:14px 17px;outline-offset:-3px}
-  #toc-button[aria-expanded=true] span {transform:rotate(180deg)}
+  #toc-button[aria-expanded=true] span[aria-hidden] {transform:rotate(180deg)}
   #toc-button[aria-expanded=false]+#topics,#topics label {display:none}
   #topics {max-height:calc(90dvh - var(--nav) - 52px);padding:0 16px 14px}
   #find {margin:0}

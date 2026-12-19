@@ -9,7 +9,7 @@ for (const store of all('.actions a[href="#download"]')) {
   store.onclick = event => {
     event.preventDefault();
     const phone = store.id === 'iphone-store';
-    one('#release-title').textContent = phone ? 'iPhone 앱 출시 예정' : 'Mac 앱 출시 예정';
+    one('#release-title').textContent = translate(phone ? 'iphoneRelease' : 'macRelease');
     release.querySelector('a').href = './guide.html#' + (phone ? 'iphone' : 'mac');
     release.showModal();
   };
@@ -45,7 +45,6 @@ const slides = all('.gallery article');
 let current = 0;
 const dots = slides.map((slide, index) => {
   const dot = document.createElement('button');
-  dot.textContent = slide.querySelector('.eyebrow').textContent;
   dot.onclick = () => showSlide(index);
   one('.dots').append(dot);
   return dot;
@@ -76,8 +75,12 @@ one('.gallery').ontouchend = event => {
   touch = null;
 };
 
-one('#phone-full').textContent = all('#phone-speakers span')
-  .map(line => line.textContent).join(' ');
+function updateExamples() {
+  slides.forEach((slide, i) => dots[i].textContent = slide.querySelector('.eyebrow').textContent);
+  one('#phone-full').textContent = all('#phone-speakers p > span')
+    .map(line => line.textContent).join(document.documentElement.lang === 'ja' ? '' : ' ');
+}
+updateExamples();
 
 for (const group of all('.word-map, .queries, .phone .switch')) {
   const buttons = group.querySelectorAll('button');
@@ -95,15 +98,17 @@ for (const group of all('.word-map, .queries, .phone .switch')) {
 const followUp = one('.follow-example');
 const answer = one('#connect-answer');
 const answerState = one('#answer-state');
-const openQuestion = answerState.textContent;
-const connectLabel = answer.textContent;
+function updateAnswer() {
+  const resolved = followUp.classList.contains('resolved');
+  answerState.textContent = translate(resolved ? 'resolved' : 'openState');
+  answer.textContent = translate(resolved ? 'reopen' : 'resolve');
+}
 answer.onclick = () => {
-  const resolved = followUp.classList.toggle('resolved');
-  answerState.textContent = resolved ? '해결됨 · 공개일 오후 2시 라이브 방송' : openQuestion;
-  answer.textContent = resolved ? '질문 다시 열기' : connectLabel;
+  followUp.classList.toggle('resolved');
+  updateAnswer();
 };
 
-// Example transcript and optional in-browser Korean speech
+// Example transcript and optional on-device speech
 const listen = one('#listen');
 const lines = all('.line');
 const hint = one('#hint');
@@ -117,8 +122,9 @@ const bars = Array.from({length:88}, (_, i) => {
 });
 let voices = [];
 function updateVoices() {
-  voices = synth?.getVoices().filter(v => v.localService && /^ko/i.test(v.lang)) ?? [];
-  if (voices.length) hint.textContent = '미리 작성한 예시입니다. 재생 버튼이나 발언을 누르면 기기의 합성 음성으로 읽어 줍니다.';
+  const lang = document.documentElement.lang;
+  voices = synth?.getVoices().filter(v => v.localService && v.lang.toLowerCase().split(/[-_]/)[0] === lang) ?? [];
+  hint.textContent = translate(voices.length ? 'speechHint' : 'hint');
 }
 updateVoices();
 synth?.addEventListener('voiceschanged',updateVoices);
@@ -136,7 +142,7 @@ function stop() {
   if (playing && voices.length) synth.cancel();
   playing = false;
   listen.classList.remove('playing');
-  listen.setAttribute('aria-label','예시 대화 재생');
+  listen.setAttribute('aria-label',translate('play'));
 }
 function showPanel(id) {
   all('.panel').forEach(panel => panel.hidden = panel.id !== id);
@@ -147,7 +153,7 @@ function play(index, single = false) {
   showPanel('script');
   playing = true;
   listen.classList.add('playing');
-  listen.setAttribute('aria-label','예시 대화 정지');
+  listen.setAttribute('aria-label',translate('stop'));
   const token = run;
   function read(i) {
     if (run !== token) return;
@@ -160,18 +166,18 @@ function play(index, single = false) {
       else read(i+1);
     };
     if (!voices.length) {
-      hint.textContent = '이 브라우저에는 한국어 음성이 없어 대화를 자막으로 보여드립니다.';
+      hint.textContent = translate('noVoice');
       timer = setTimeout(advance, 3200);
       return;
     }
     const text = lines[i].querySelector('span').textContent;
     const message = new SpeechSynthesisUtterance(text);
     message.voice = voices[(i % 3) % voices.length];
-    message.lang = 'ko-KR';
+    message.lang = message.voice.lang;
     message.onend = advance;
     message.onerror = () => {
       if (token !== run) return;
-      hint.textContent = '음성 재생이 어려워 대화를 자막으로 보여드립니다.';
+      hint.textContent = translate('speechError');
       clearTimeout(timer);
       timer = setTimeout(advance, 3200);
     };
@@ -298,7 +304,7 @@ function openZoom(screen, title) {
   zoomImage.alt = image.alt;
   zoomButton.style.setProperty('--ratio', image.getAttribute('width') / image.getAttribute('height'));
   zoomButton.setAttribute('aria-pressed','false');
-  zoomButton.setAttribute('aria-label','화면 확대');
+  zoomButton.setAttribute('aria-label',translate('zoomIn'));
   one('.zoom-bar strong').textContent = 'KookaburraMe · ' + title;
   zoom.showModal();
   zoomBody.scrollTo(0,0);
@@ -313,6 +319,14 @@ zoomButton.onclick = event => {
   const x = event.detail ? event.offsetX / zoomButton.clientWidth : .5;
   const y = event.detail ? event.offsetY / zoomButton.clientHeight : .5;
   zoomButton.setAttribute('aria-pressed',enlarge);
-  zoomButton.setAttribute('aria-label',enlarge ? '화면 축소' : '화면 확대');
+  zoomButton.setAttribute('aria-label',translate(enlarge ? 'zoomOut' : 'zoomIn'));
   zoomBody.scrollTo(zoomButton.clientWidth*x - zoomBody.clientWidth/2,zoomButton.clientHeight*y - zoomBody.clientHeight/2);
 };
+
+document.addEventListener('localechange', () => {
+  stop();
+  updateVoices();
+  updateExamples();
+  updateAnswer();
+  fitTour();
+});

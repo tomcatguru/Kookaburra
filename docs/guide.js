@@ -18,18 +18,24 @@ function normalize(text) {
   return text.toLowerCase().replace(/\s+/g, '');
 }
 
-const aliases = {iphone:'아이폰 KookRecorder',watch:'애플워치',mac:'맥'};
-const groups = Array.from(document.querySelectorAll('.manual section'), section => {
-  const group = document.createElement('div');
-  const heading = topicLink(section, group);
-  heading.className = 'group-title';
-  const items = Array.from(section.querySelectorAll('article'), article => ({
-    link: topicLink(article, group),
-    text: normalize(heading.textContent + ' ' + aliases[section.id] + ' ' + article.textContent)
-  }));
-  list.append(group);
-  return {group, items};
-});
+const aliases = {iphone:'아이폰 アイフォン KookRecorder',watch:'애플워치 アップルウォッチ',mac:'맥 マック'};
+let groups;
+function buildTopics() {
+  list.replaceChildren();
+  groups = Array.from(document.querySelectorAll('.manual section'), section => {
+    const group = document.createElement('div');
+    const heading = topicLink(section, group);
+    heading.className = 'group-title';
+    const items = Array.from(section.querySelectorAll('article'), article => ({
+      link: topicLink(article, group),
+      text: normalize(heading.textContent + ' ' + aliases[section.id] + ' ' + article.textContent)
+    }));
+    list.append(group);
+    return {group, items};
+  });
+  filterTopics();
+  highlightTopic();
+}
 
 function filterTopics() {
   const words = find.value.trim().toLowerCase().split(/\s+/);
@@ -41,7 +47,8 @@ function filterTopics() {
     }
     group.hidden = items.every(item => item.link.hidden);
   }
-  status.textContent = !find.value.trim() ? '' : count ? '관련 기능 ' + count + '개' : '일치하는 기능이 없어요. 다른 단어를 입력해 보세요.';
+  const result = count === 0 ? 'noResults' : count === 1 ? 'oneResult' : 'results';
+  status.textContent = find.value.trim() ? translate(result).replace('{count}', count) : '';
   list.scrollTop = 0;
 }
 
@@ -80,4 +87,5 @@ function highlightTopic() {
   }
 }
 window.addEventListener('hashchange', highlightTopic);
-highlightTopic();
+document.addEventListener('localechange', buildTopics);
+buildTopics();
