@@ -34,7 +34,7 @@ const navObserver = new IntersectionObserver(() => {
   // Two sections can overlap the observation area when scrolling back up.
   const current = sections.find(section => section.getBoundingClientRect().bottom > innerHeight * .15);
   for (const link of all('#menu a')) {
-    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current','location');
+    if (current && link.hash === '#' + (current.id === 'presence'?'overview':current.id)) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }, {rootMargin:'-15% 0px -55% 0px'});
@@ -57,7 +57,14 @@ function showSlide(index) {
     dots[i].setAttribute('aria-pressed', i === current);
   });
 }
-showSlide(0);
+const linkedSlide = () => slides.findIndex(slide => slide.id && '#' + slide.id === location.hash);
+showSlide(Math.max(0, linkedSlide()));
+window.addEventListener('hashchange', () => {
+  const index = linkedSlide();
+  if (index === -1) return;
+  showSlide(index);
+  slides[index].scrollIntoView({block:'center'});
+});
 one('#prev').onclick = () => showSlide(current - 1);
 one('#next').onclick = () => showSlide(current + 1);
 one('#highlights').onkeydown = event => {
@@ -298,15 +305,26 @@ const zoom = one('#zoom');
 const zoomBody = one('.zoom-body');
 const zoomButton = one('.zoom-body button');
 const zoomImage = one('.zoom-body img');
+const teamViews = one('#team-views');
+const teamChoices = all('#team-views button');
+one('#teamwork button').onclick = () => teamChoices[0].click();
+for (const choice of teamChoices) {
+  choice.onclick = () => openZoom(choice, translate('teamScreens'));
+}
 function openZoom(screen, title) {
   const image = screen.querySelector('img');
+  teamViews.hidden = !teamViews.contains(screen);
+  if (!teamViews.hidden) {
+    for (const choice of teamChoices) choice.setAttribute('aria-pressed', choice === screen);
+    teamViews.querySelector('p').textContent = image.alt;
+  }
   zoomImage.src = image.src;
   zoomImage.alt = image.alt;
   zoomButton.style.setProperty('--ratio', image.getAttribute('width') / image.getAttribute('height'));
   zoomButton.setAttribute('aria-pressed','false');
   zoomButton.setAttribute('aria-label',translate('zoomIn'));
   one('.zoom-bar strong').textContent = 'KookaburraMe · ' + title;
-  zoom.showModal();
+  if (!zoom.open) zoom.showModal();
   zoomBody.scrollTo(0,0);
 }
 screens.forEach((screen,i) => screen.onclick = () => openZoom(screen, steps[i].textContent));

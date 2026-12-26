@@ -82,12 +82,32 @@ h2 {font-size:clamp(42px,4.5vw,72px);line-height:1.17;letter-spacing:-.038em}
 .gallery article.active {display:flex; animation:appear .55s}
 .gallery article[hidden] {display:none}
 .gallery img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gallery .quick-keys {object-fit:contain}
 .gallery article:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.44) 37%,transparent 74%)}
 .gallery article div {max-width:41%}
 .eyebrow {font-size:19px; font-weight:650}
 .gallery .eyebrow {font-size:17px; color:#dddde2}
 .gallery h3 {font-size:clamp(34px,3.3vw,54px);line-height:1.22;letter-spacing:-.05em;margin:20px 0}
-.gallery p:last-child {color:#d3d3d8; font-size:clamp(16px,1.32vw,20px);line-height:1.65}
+.gallery h3 + p {color:#d3d3d8; font-size:clamp(16px,1.32vw,20px);line-height:1.65}
+#daily-review,#integrations,#teamwork {scroll-margin-top:clamp(100px,11vw,155px)}
+#teamwork img {inset:50% 0 auto auto;transform:translateY(-50%);width:89%;height:auto;mask-image:linear-gradient(transparent,#000 12%,#000 87%,transparent)}
+#teamwork:before {background:linear-gradient(90deg,#000 11%,#000c 37%,transparent 57%)}
+@media(min-width:761px) and (max-width:960px) {
+  #teamwork img {width:84%}
+  #teamwork:before {background:linear-gradient(90deg,#000 16%,#000e 43%,transparent 61%)}
+  #teamwork div {max-width:45%}
+}
+#integrations img {object-position:66% top}
+@media(min-width:761px) and (max-width:1100px) {
+  #integrations img {object-position:53% top}
+  #integrations:before {background:linear-gradient(90deg,#000d 0%,#000b 46%,transparent 67%)}
+}
+#integrations .guide-link,#teamwork .guide-link {margin-top:8px;color:#c1bcff}
+#integrations .guide-link:hover,#teamwork .guide-link:hover {color:white}
+#daily-review img {object-position:78% center}
+#daily-review:before {background:linear-gradient(90deg,#040407f5 0%,#050408dc 31%,#060405a6 45%,transparent 67%)}
+.daily-watch {display:inline-flex;align-items:center;gap:6px;color:#d1d1db;font-size:14px;margin-top:18px}
+.daily-watch:hover {color:white;text-decoration:underline}
 .dots {justify-content:center;gap:clamp(12px,3vw,40px);margin-top:16px}
 .dots button {padding:14px 0;color:#aeafb8;font-size:clamp(13px,1.25vw,17px);font-weight:600;border-bottom:2px solid transparent}
 .dots button:hover,.dots button[aria-pressed=true] {color:white}
@@ -316,10 +336,20 @@ footer p a {margin-left:6px;color:#c6baff;text-decoration:underline;text-underli
   .gallery article {min-height:510px;align-items:flex-end;padding:28px}
   .gallery article div {max-width:100%}
   .gallery img {object-position:79% top;height:66%}
+  .gallery .quick-keys {left:50%;top:27%;width:min(180%,680px);max-width:none;height:auto;transform:translate(-72.5%,-46%)}
   .gallery article:before {background:linear-gradient(0deg,#000 34%,#000c 45%,transparent 75%)}
   .gallery h3 {margin:12px 0;font-size:30px}
   .gallery .eyebrow {font-size:15px}
-  .gallery p:last-child {font-size:15px}
+  .gallery h3 + p {font-size:15px}
+  #daily-review,#integrations {padding-top:clamp(238px,61vw,300px)}
+  #daily-review img,#integrations img {height:clamp(258px,66vw,324px);object-position:82% 35%}
+  #integrations img {object-position:92% top}
+  #teamwork {padding-top:min(57vw,316px)}
+  #teamwork img {inset:0 0 auto auto;transform:none;width:100%;height:min(64vw,350px);object-position:right top;mask-image:linear-gradient(#000 69%,transparent)}
+  #teamwork:before {background:none}
+  #teamwork h3 {font-size:clamp(27px,8vw,30px)}
+  #daily-review:before,#integrations:before {background:linear-gradient(0deg,#000,transparent 29%);height:clamp(259px,66vw + 1px,325px)}
+  .daily-watch {font-size:13px;margin-top:14px}
   .learning {display:block;padding:32px 6%;border-radius:22px}
   .learning h3 {margin:12px 0}
   .search-example {font-size:14px;margin-top:28px}
@@ -514,6 +544,21 @@ html:has(#zoom[open]) {overflow:hidden}
 .zoom-body button {margin:auto;flex:none;width:min(96%,calc((100dvh - 76px)*var(--ratio)));cursor:zoom-in}
 .zoom-body img {display:block;width:100%;border-radius:10px}
 .zoom-body button[aria-pressed=true] {width:max(1050px,130%);cursor:zoom-out}
+#zoom[open]:has(#team-views:not([hidden])) {display:flex;flex-direction:column}
+#zoom:has(#team-views:not([hidden])) .zoom-bar {flex:none;gap:12px;font-size:clamp(13px,2.7vw,17px)}
+.zoom-bar .close {flex:none}
+#team-views {flex:none;text-align:center;padding:0 12px 12px}
+#team-views div {display:inline-flex;background:#212126;border-radius:14px;padding:4px}
+#team-views button {border-radius:10px;font-size:clamp(13px,2vw,16px);font-weight:600;padding:10px clamp(9px,2vw,24px);color:#c9c9d1}
+#team-views button[aria-pressed=true] {color:#11111b;background:#eeeefc}
+#team-views p {font-size:clamp(14px,1.3vw,17px);line-height:1.5;margin:12px auto 0;color:#d7d7e1;text-wrap:balance}
+#team-views small {display:none}
+@media(max-width:760px) and (orientation:portrait) {
+  #team-views small {display:block;color:#bfb7f7;margin:10px auto 0;font-size:13px;line-height:1.45;text-wrap:balance}
+  #team-views:not([hidden]) + .zoom-body button[aria-pressed=false] {margin-block:12px auto}
+}
+#team-views:not([hidden]) + .zoom-body {flex:1;min-height:0;container-type:size}
+#team-views:not([hidden]) + .zoom-body button[aria-pressed=false] {width:min(96%,calc((100cqh - 12px)*var(--ratio)))}
 
 @media(max-width:900px), (max-aspect-ratio:1/1) {
   .scenes {width:89%}
@@ -600,6 +645,10 @@ html:has(#zoom[open]) {overflow:hidden}
 }
 
 /* Leave room for longer labels on narrow screens. */
+@media(max-width:700px) {
+  .dots {flex-wrap:wrap;gap:0 4%;align-items:stretch}
+  .dots button {flex:0 0 29%;padding:11px 0;text-wrap:balance;line-height:1.35}
+}
 @media(max-width:540px) {
   :root:not(:lang(ko)) .steps button {font-size:12px;padding:10px 8px}
   :root:not(:lang(ko)) .steps button[aria-pressed=true]::before {display:none}
