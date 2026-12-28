@@ -14,13 +14,13 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./style.css?v=word-map">
-  <script defer src="./index.locales.js?v=apple-watch"></script>
+  <script defer src="./index.locales.js?v=watch-playback"></script>
   <script defer src="./i18n.js"></script>
   <script defer src="./site.js?v=teamwork"></script>
   <link rel="stylesheet" href="./opening.css">
   <script defer src="./opening.js"></script>
-  <link rel="stylesheet" href="./watch.css">
-  <script defer src="./watch.js"></script>
+  <link rel="stylesheet" href="./watch.css?v=watch-playback">
+  <script defer src="./watch.js?v=watch-playback"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -166,7 +166,7 @@
             </button>
             <button data-scene="list" aria-pressed="false" aria-controls="w-stage">
               <svg aria-hidden="true"><use href="#w-list-icon"/></svg>
-              <span data-i18n="wHistory"><strong>녹음 목록도 손목에서 바로</strong>iPhone과 연결되기 전에도 이 워치에서 녹음한 날짜와 시각, 길이를 바로 확인할 수 있어요.</span>
+              <span data-i18n="wHistory"><strong>방금 녹음한 말, 손목에서 다시 듣기</strong>녹음 목록에서 날짜와 시각, 길이를 확인하세요. 듣고 싶은 항목을 누르면 바로 재생돼요.</span>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
             <button data-scene="transfer" aria-pressed="false" aria-controls="w-stage">
@@ -204,7 +204,8 @@
                   </div>
                   <div class="w-history" hidden>
                     <div><button id="w-back" aria-label="녹음 화면으로 돌아가기" data-i18n-aria-label="wBack"><svg aria-hidden="true"><use href="#arrow"/></svg></button><b data-i18n="wList">녹음 목록</b></div>
-                    <ol tabindex="0" data-i18n-aria-label="wList" aria-label="녹음 목록"></ol>
+                    <ol data-i18n-aria-label="wList" aria-label="녹음 목록"></ol>
+                    <audio id="w-audio" preload="none"></audio>
                   </div>
                 </div>
               </div>
@@ -222,7 +223,7 @@
               </div>
             </div>
           </div>
-          <figcaption><strong aria-live="polite" id="w-hint"></strong><span data-i18n="wDemo">체험용 화면으로 실제 녹음이나 전송은 하지 않아요.</span></figcaption>
+          <figcaption><strong aria-live="polite" id="w-hint"></strong><span data-i18n="wDemo">예시 음성을 사용하며 실제 녹음이나 전송은 하지 않아요.</span></figcaption>
         </figure>
       </div>
     </section>

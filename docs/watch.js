@@ -3,9 +3,9 @@
   const $ = selector => document.querySelector('#watch ' + selector);
   const choices = document.querySelectorAll('#watch [data-scene]');
   const history = [
-    {day:'wToday', stamp:'08:46', length:'01:13'},
-    {day:'wYesterday', stamp:'15:10', length:'20:46'},
-    {day:'wYesterday', stamp:'10:25', length:'04:38'}
+    {day:'wToday', stamp:'08:46', length:'01:13', clip:0},
+    {day:'wYesterday', stamp:'15:10', length:'20:46', clip:1},
+    {day:'wYesterday', stamp:'10:25', length:'04:38', clip:2}
   ];
   let scene = 'record', session, tick, saved, timer;
   const pad = n => String(n).padStart(2,'0');
@@ -14,6 +14,56 @@
     const seconds = Math.floor(ms / 1000);
     return pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
   }
+
+  // Each row plays a short localized excerpt. No microphone or user audio is used.
+  const audio = $('#w-audio');
+  let selected;
+  function setAction(button, key) {
+    const icon = key === 'wPauseClip' ? '#w-pause-icon' : '#play';
+    button.querySelector('use').setAttribute('href', icon);
+    button.setAttribute('aria-label', translate(key) + ' · ' + button.dataset.recording);
+  }
+
+  function stopClip(hint = 'wListHint') {
+    if (!selected) return;
+    audio.pause();
+    selected.classList.remove('selected');
+    selected.style.removeProperty('--played');
+    setAction(selected, 'wPlayClip');
+    selected = null;
+    $('#w-hint').textContent = translate(hint);
+  }
+
+  function toggleClip(button, clip) {
+    if (selected !== button) {
+      stopClip();
+      selected = button;
+      button.classList.add('selected');
+      audio.src = './voices/watch-' + document.documentElement.lang + '-' + clip + '.mp3';
+    } else if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    setAction(button, 'wPauseClip');
+    $('#w-hint').textContent = translate('wClipPlaying');
+    audio.play().catch(error => {
+      if (error.name !== 'AbortError' && selected === button) stopClip('wClipError');
+    });
+  }
+
+  audio.ontimeupdate = () => {
+    if (selected && audio.duration) {
+      selected.style.setProperty('--played', (100 * audio.currentTime / audio.duration) + '%');
+    }
+  };
+  audio.onpause = () => {
+    if (!selected || !audio.paused || audio.ended) return;
+    setAction(selected, 'wResumeClip');
+    $('#w-hint').textContent = translate('wClipPaused');
+  };
+  audio.onended = () => stopClip();
+  audio.onerror = () => stopClip('wClipError');
+  window.addEventListener('pagehide', () => stopClip());
 
   function populate(phone) {
     const list = $(phone ? '.w-pane ol' : '.w-history ol');
@@ -26,13 +76,26 @@
       label.append(day, (phone ? 'Watch · ' : '') + record.stamp);
       const time = document.createElement('time');
       time.textContent = record.length;
-      row.append(label, time);
+      if (phone) {
+        row.append(label, time);
+      } else {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'w-track';
+        button.innerHTML = '<svg aria-hidden="true"><use href="#play"/></svg>';
+        button.dataset.recording = [day.textContent,record.stamp,record.length].join(' · ');
+        button.append(label, time);
+        setAction(button, 'wPlayClip');
+        button.onclick = () => toggleClip(button, record.clip);
+        row.append(button);
+      }
       return row;
     }));
     list.scrollTop = 0;
   }
 
   function render() {
+    stopClip();
     const phone = scene === 'transfer';
     const list = scene === 'list';
     $('.w-device').hidden = phone;
@@ -53,7 +116,7 @@
       hint = 'wLiveHint';
     } else {
       $('#w-label').textContent = translate(saved ? 'wSaved' : 'wReady');
-      if (saved && !phone) hint = 'wSent';
+      if (saved && scene === 'record') hint = 'wSent';
       if (phone || list) populate(phone);
     }
     $('#w-hint').textContent = translate(hint);
@@ -87,7 +150,7 @@
   };
   $('#w-stop').onclick = () => {
     clearInterval(tick);
-    history.unshift({day:'wToday',stamp:session.stamp,length:elapsed()});
+    history.unshift({day:'wToday',stamp:session.stamp,length:elapsed(),clip:(history[0].clip + 2) % 3});
     session = null;
     saved = true;
     select('record','#w-log');
