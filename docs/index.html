@@ -14,17 +14,21 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./style.css?v=word-map">
-  <script defer src="./index.locales.js?v=word-map"></script>
+  <script defer src="./index.locales.js?v=apple-watch"></script>
   <script defer src="./i18n.js"></script>
   <script defer src="./site.js?v=teamwork"></script>
   <link rel="stylesheet" href="./opening.css">
   <script defer src="./opening.js"></script>
+  <link rel="stylesheet" href="./watch.css">
+  <script defer src="./watch.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2.3 8 3.5L20 11q1.6 1 0 2L8 20.5Q6 21.7 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="watch-icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4m4-10v3M12 9v3l2 1"/></symbol>
+    <symbol id="w-list-icon" viewBox="0 0 24 24"><path d="M3 6h.1M3 12h.1M3 18h.1M8 6h13M8 12h13M8 18h13"/></symbol>
+    <symbol id="w-pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
     <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
   </svg>
   <header>
@@ -33,6 +37,7 @@
       <div id="menu">
         <a data-i18n="overview" href="#overview">개요</a>
         <a href="#iphone">iPhone</a>
+        <a href="#watch">Apple Watch</a>
         <a data-i18n="examples" href="#uses">활용 예시</a>
         <a data-i18n="screens" href="#features">앱 화면</a>
         <a data-i18n="features" href="#highlights">주요 기능</a>
@@ -103,7 +108,7 @@
         <div class="moment-end">
           <a href="#iphone"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>iPhone / iPad</a>
           <a href="#features"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></svg>Mac</a>
-          <a href="./guide.html#watch"><svg aria-hidden="true"><use href="#watch-icon"/></svg>Apple Watch</a>
+          <a href="#watch"><svg aria-hidden="true"><use href="#watch-icon"/></svg>Apple Watch</a>
           <span data-i18n="comingSoon">출시 예정</span>
         </div>
       </div>
@@ -123,8 +128,6 @@
             <li data-i18n="phoneRead"><strong>이동 중에도 전사문 확인.</strong> iPhone의 최근 녹음에서 ‘전사 보기’를 누르세요. 한 번 받아 둔 전사문은 Mac과 연결이 끊겨도 읽을 수 있어요.</li>
           </ol>
           <a class="guide-link" href="./guide.html#iphone"><span data-i18n="iphoneGuide">iPhone 사용법</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="watch" href="./guide.html#watch"><svg aria-hidden="true"><use href="#watch-icon"/></svg><span data-i18n="watch">Apple Watch 앱</span> <span data-i18n="comingSoon">출시 예정</span></a>
-          <p data-i18n="watchInfo" class="watch-note">워치에서 녹음하면 파일이 iPhone을 거쳐 Mac까지 자동으로 전달될 예정이에요.</p>
         </div>
         <figure class="phone-example">
           <div class="phone">
@@ -145,6 +148,81 @@
             </div>
           </div>
           <figcaption data-i18n="phoneCaption">전사문 예시 · ‘화자별’과 ‘전체 글’을 눌러 보세요.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="watch" aria-labelledby="w-title">
+      <div class="wrap wrist-layout">
+        <div class="w-heading">
+          <p class="eyebrow">Apple Watch <span data-i18n="comingSoon">출시 예정</span></p>
+          <h2 id="w-title" data-i18n="wTitle">iPhone은 집에 두고,<br><span class="gradient">녹음은 손목에서.</span></h2>
+        </div>
+        <div class="w-choices">
+          <div role="group" data-i18n-aria-label="wScenes" aria-label="기능별 화면 미리보기">
+            <button data-scene="record" aria-pressed="true" aria-controls="w-stage">
+              <svg aria-hidden="true"><use href="#wave"/></svg>
+              <span data-i18n="wRecord"><strong>생각이 떠오르면 한 번 눌러 녹음</strong>산책 중에도 빨간 버튼을 누르면 바로 녹음이 시작돼요. 녹음을 마치면 워치에 먼저 저장해요.</span>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button data-scene="list" aria-pressed="false" aria-controls="w-stage">
+              <svg aria-hidden="true"><use href="#w-list-icon"/></svg>
+              <span data-i18n="wHistory"><strong>녹음 목록도 손목에서 바로</strong>iPhone과 연결되기 전에도 이 워치에서 녹음한 날짜와 시각, 길이를 바로 확인할 수 있어요.</span>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button data-scene="transfer" aria-pressed="false" aria-controls="w-stage">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
+              <span data-i18n="wTransfer"><strong>다시 연결되면 iPhone으로 자동 전송</strong>앱을 열지 않아도 녹음이 iPhone을 거쳐 미리 연결한 Mac까지 전송돼요. iPhone의 Watch 탭에서 다시 듣고, Mac에서 전사문을 읽어 보세요.</span>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+          <a class="guide-link" href="./guide.html#watch"><span data-i18n="wGuide">Apple Watch 사용 가이드</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure id="w-stage">
+          <div class="w-art">
+            <svg class="w-ribbon" aria-hidden="true" viewBox="0 0 960 480">
+              <defs>
+                <linearGradient id="w-ink"><stop stop-color="#4886ff" stop-opacity="0"/><stop offset=".24" stop-color="#739eff"/><stop offset=".5" stop-color="#b15aff"/><stop offset=".78" stop-color="#f378e0"/><stop offset="1" stop-color="#aa46ff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g stroke="url(#w-ink)"></g>
+            </svg>
+            <div class="w-device">
+              <div class="w-strap"></div>
+              <div class="w-shell">
+                <div class="w-glass">
+                  <div class="w-top"><b>Kook</b><span>9:41</span></div>
+                  <div class="w-home">
+                    <b id="w-label" data-i18n="wReady">Watch 녹음</b>
+                    <button id="w-start" data-i18n-aria-label="wStart" aria-label="워치 녹음 시작 체험"></button>
+                    <button id="w-log"><svg aria-hidden="true"><use href="#w-list-icon"/></svg><span data-i18n="wList">녹음 목록</span></button>
+                  </div>
+                  <div class="w-live" hidden>
+                    <span id="w-status"></span><b id="w-time">00:00</b>
+                    <div>
+                      <button id="w-pause"><svg aria-hidden="true"><use href="#w-pause-icon"/></svg></button>
+                      <button id="w-stop" aria-label="종료 및 저장" data-i18n-aria-label="wStop"></button>
+                    </div>
+                  </div>
+                  <div class="w-history" hidden>
+                    <div><button id="w-back" aria-label="녹음 화면으로 돌아가기" data-i18n-aria-label="wBack"><svg aria-hidden="true"><use href="#arrow"/></svg></button><b data-i18n="wList">녹음 목록</b></div>
+                    <ol tabindex="0" data-i18n-aria-label="wList" aria-label="녹음 목록"></ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-phone" hidden>
+              <div class="w-bar">9:41 <i></i><svg aria-hidden="true" viewBox="0 0 34 14"><path d="M1 11V9m4 2V7m4 4V4m4 7V1"/><rect x="19" y="3" width="13" height="8" rx="2"/></svg></div>
+              <div class="w-brand"><img width="22" height="22" alt="" src="./assets/icon.png">KookaburraMe</div>
+              <div class="w-pane">
+                <strong>Watch</strong>
+                <div class="w-pair"><svg aria-hidden="true"><use href="#watch-icon"/></svg><span data-i18n="wPaired">Apple Watch 연결됨</span></div>
+                <ol></ol>
+              </div>
+              <div class="w-dock" aria-hidden="true">
+                <span data-i18n="wRecent">최근</span><span data-i18n="wBrowse">탐색</span><i></i><span data-i18n="wSearch">검색</span><b>Watch</b>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong aria-live="polite" id="w-hint"></strong><span data-i18n="wDemo">체험용 화면으로 실제 녹음이나 전송은 하지 않아요.</span></figcaption>
         </figure>
       </div>
     </section>
@@ -315,8 +393,8 @@
             <div>
               <p data-i18n="dailyLabel" class="eyebrow">하루를 기록</p>
               <h3 data-i18n="dailyTitle">오늘을 돌아보고,<br>내일을 바꾸세요.</h3>
-              <p data-i18n="dailyInfo" class="daily-info">iPhone과 Apple Watch로 하루를 기록하세요. 나만의 음성 일기부터 회의와 강의까지, Mac의 로컬 AI가 녹음의 핵심을 정리해 드려요. 오늘 배운 것 중 내일 실천할 한 가지를 골라 보세요.</p>
-              <a class="daily-watch" href="./guide.html#watch"><svg aria-hidden="true"><use href="#watch-icon"/></svg><span data-i18n="dailyWatch">Apple Watch 앱 출시 예정</span></a>
+              <p data-i18n="dailyInfo" class="daily-info">iPhone으로 하루를 기록하세요. Apple Watch 녹음도 준비 중이에요. 나만의 음성 일기부터 회의와 강의까지, Mac의 로컬 AI가 녹음의 핵심을 정리해 드려요. 오늘 배운 것 중 내일 실천할 한 가지를 골라 보세요.</p>
+              <a class="daily-watch" href="#watch"><svg aria-hidden="true"><use href="#watch-icon"/></svg><span data-i18n="dailyWatch">Apple Watch 앱 출시 예정</span></a>
             </div>
           </article>
           <article>
@@ -508,6 +586,7 @@
     <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
       <h2 data-i18n="faqTitle" id="faq-title">자주 묻는 질문.</h2>
       <details><summary data-i18n="devicesQuestion">어떤 기기에서 사용할 수 있나요?</summary><p data-i18n="devicesAnswer">현재 개발 버전은 Apple Silicon이 탑재된 macOS 15 이상 Mac을 대상으로 합니다. iPhone용 녹음 앱 KookRecorder는 iOS 27 이상에서 Mac과 연결해 사용합니다. 전사와 요약은 Mac에서 처리합니다. iPad도 지원할 예정이며 Apple Watch 앱도 출시할 예정입니다.</p></details>
+      <details><summary data-i18n="wQuestion">iPhone을 두고 나가도 Apple Watch로 녹음할 수 있나요?</summary><p data-i18n="wAnswer">출시 예정인 Apple Watch 앱은 설치 후 iPhone이 근처에 없어도 녹음할 수 있도록 준비하고 있어요. 워치에서 저장한 기록을 바로 확인하고, 연결이 돌아오면 자동으로 전송해요. iPhone에 저장됐다는 확인을 받을 때까지 워치에 원본을 보관해요. <a href="./guide.html#watch">Apple Watch 가이드</a></p></details>
       <details><summary data-i18n="macQuestion">Mac만 있어도 녹음할 수 있나요?</summary><p data-i18n="macAnswer">네. 마이크와 Mac에서 재생되는 소리를 따로 또는 함께 녹음할 수 있습니다. 화상 회의에서는 두 입력을 함께 선택해 내 목소리와 상대의 목소리를 모두 담으세요. 처음에는 macOS에서 해당 녹음 권한을 허용해야 합니다.</p></details>
       <details><summary data-i18n="pairQuestion">iPhone 연결과 제어 센터 설정은 어떻게 하나요?</summary>
         <p data-i18n="pairAnswer">Mac의 설정에서 ‘iPhone 녹음 수신’을 켜고 연결 QR을 표시하세요. iPhone의 KookRecorder로 스캔한 뒤 두 기기의 여섯 자리 숫자가 같으면 Mac에서 승인하세요.</p>
