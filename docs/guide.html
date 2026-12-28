@@ -8,7 +8,7 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./guide.css">
-  <script defer src="./guide.locales.js"></script>
+  <script defer src="./guide.locales.js?v=word-map"></script>
   <script defer src="./i18n.js"></script>
   <script defer src="./guide.js"></script>
 </head>
@@ -207,14 +207,19 @@
             <p data-i18n="copyClip"><strong>출처와 함께 복사</strong>를 선택하면 발언에 녹음 제목, 날짜, 확인된 시각이 붙어요. 개인 메모는 인용문과 전사 내보내기, AI 요약에 포함되지 않아요.</p>
           </article>
           <article id="words">
-            <h3 data-i18n="words">단어 목록과 시소러스로 복습하기</h3>
+            <h3 data-i18n="words">단어 목록과 관계도로 복습하기</h3>
             <ol>
               <li data-i18n="counts"><strong>단어 목록 → 고유 단어</strong>에서 사용 횟수를 살펴보세요. <strong>녹음별 단어</strong>에서는 같은 단어가 어느 녹음에 많이 나왔는지 비교해요.</li>
-              <li data-i18n="definitions">단어를 더블클릭해 관계도를 여세요. 학습 언어와 풀이 언어를 고르고 뜻을 선택하세요. 영어 ‘hard’는 ‘어려운’일 때 ‘easy’, ‘딱딱한’일 때 ‘soft’가 반의어예요.</li>
-              <li data-i18n="related"><strong>뜻 관계</strong>는 사전의 유의어·반의어·관련어를, <strong>녹음 문맥</strong>은 실제 녹음에서 함께 나온 표현을 보여 줘요. 사전에 관계가 없으면 녹음 속 표현만 보일 수 있어요.</li>
-              <li data-i18n="listen">표현을 고른 뒤 <strong>내 녹음에서</strong>의 재생 버튼으로 그 문장을 들어 보세요. 여러 뜻의 예문이 함께 나오므로 앞뒤 문장도 확인하세요.</li>
+              <li data-i18n="definitions">단어를 더블클릭해 관계도를 여세요. 학습 언어와 풀이 언어를 고른 뒤, 가운데 단어에서 뻗어 나온 뜻 중 하나를 선택하세요. ‘accord’에서 <strong>go together</strong>를 고르면 ‘harmonize’, ‘match’, ‘blend’가 보여요.</li>
+              <li data-i18n="expandMap">‘match’ 옆의 <strong>+</strong>를 누르고 이어서 ‘equal’ 옆의 <strong>+</strong>를 눌러 보세요. <strong>−</strong>를 누르면 해당 가지가 접혀요. 관계도가 넓어지면 왼쪽 위에서 배율을 조절하세요.</li>
+              <li data-i18n="related">시소러스의 연결선을 따라 ‘equal’과 다른 단어의 관계를 살펴보세요. 파란 실선은 <strong>유의어</strong> ‘be’, 주황색 파선은 <strong>반의어</strong> ‘differ’, 보라색 점선은 <strong>관련어</strong> ‘equate’로 이어져요.</li>
+              <li data-i18n="listen">화면 아래에서 녹음 속 문장을 고르고 재생 버튼을 누르세요. 여러 뜻의 예문이 함께 나올 수 있으니 앞뒤 문장도 들어 보세요.</li>
             </ol>
-            <a data-i18n="tryWords" href="./index.html#learning">녹음 속 ‘지금’과 단어 관계도 살펴보기 →</a>
+            <figure>
+              <a href="./assets/words-expanded.png"><img data-i18n-alt="expandedMapAlt" src="./assets/words-expanded.png" width="2016" height="1570" loading="lazy" alt="accord의 첫 번째 뜻에서 match와 equal을 차례로 펼친 관계도 원본 열기"></a>
+              <figcaption data-i18n="expandedMapCaption">‘accord’에서 ‘match’와 ‘equal’까지 펼친 화면이에요. 이미지를 누르면 크게 볼 수 있어요.</figcaption>
+            </figure>
+            <a data-i18n="tryWords" href="./index.html#learning">‘accord’의 뜻을 살펴보고 단어 비교해 보기 →</a>
           </article>
           <article id="projects">
             <h3 data-i18n="projects">프로젝트와 할 일 관리하기</h3>
