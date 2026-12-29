@@ -219,7 +219,7 @@ const features = one('#features');
 const tour = one('.tour');
 const scenes = all('.scenes article');
 const steps = all('.steps button');
-const screens = all('.scenes .screen');
+const screens = scenes.map(scene => scene.querySelector('.screen'));
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const clamp = n => Math.min(1, Math.max(0, n));
 const smooth = n => n*n*(3 - 2*n);
@@ -228,6 +228,7 @@ const progressRule = document.createElement('span');
 progressRule.className = 'scene-progress';
 tour.append(progressRule);
 const travel = scenes.length - .6; // finish with space to inspect the final view
+features.style.setProperty('--travel', Math.round(travel * 100) + 'svh');
 let frame = 0;
 let active = -1;
 let lastProgress;
@@ -263,8 +264,11 @@ function renderTour() {
   // even if the reader stops exactly between two scroll positions.
   const offset = 1 - entry;
   const focus = smooth(clamp((progress - active - .025) / .29));
-  const detail = [2.4, 2.05, 2.05, 1.79][active];
-  screens[active].style.setProperty('--detail', 1 + (detail - 1) * focus);
+  const screen = screens[active];
+  if (screen) {
+    const detail = Number(screen.querySelector('img').dataset.detail);
+    screen.style.setProperty('--detail', 1 + (detail - 1) * focus);
+  }
   stage.style.setProperty('--entry', entry);
   stage.style.setProperty('--rise', (offset * 65) + 'px');
 }
@@ -287,13 +291,21 @@ function fitTour() {
   if (pinned) renderTour();
   else scenes.forEach((scene,i) => {
     scene.inert = false;
-    screens[i].style.removeProperty('--detail');
+    screens[i]?.style.removeProperty('--detail');
   });
 }
-steps.forEach((step,i) => step.onclick = () => {
+function goToScene(i, behavior) {
+  if (!pinned) return scenes[i].scrollIntoView({block:'center',behavior});
   const {start,distance} = measureTour();
-  window.scrollBy({top:start + distance * i / travel,behavior:'smooth'});
-});
+  window.scrollBy({top:start + distance * i / travel,behavior});
+}
+steps.forEach((step,i) => step.onclick = () => goToScene(i,'smooth'));
+function openLinkedScene() {
+  const index = scenes.findIndex(scene => scene.id && '#' + scene.id === location.hash);
+  if (index >= 0) goToScene(index,'instant');
+}
+window.addEventListener('load',openLinkedScene);
+window.addEventListener('hashchange',openLinkedScene);
 window.addEventListener('scroll',requestTour,{passive:true});
 window.addEventListener('resize',fitTour);
 window.addEventListener('pageshow',fitTour);
@@ -327,7 +339,9 @@ function openZoom(screen, title) {
   if (!zoom.open) zoom.showModal();
   zoomBody.scrollTo(0,0);
 }
-screens.forEach((screen,i) => screen.onclick = () => openZoom(screen, steps[i].textContent));
+screens.forEach((screen,i) => {
+  if (screen) screen.onclick = () => openZoom(screen, steps[i].textContent);
+});
 const wordScreen = one('.recording .screen');
 wordScreen.onclick = () => openZoom(wordScreen, wordScreen.dataset.title);
 one('.zoom-bar .close').onclick = () => zoom.close();

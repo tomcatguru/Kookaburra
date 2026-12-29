@@ -13,10 +13,11 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="./style.css?v=word-map">
-  <script defer src="./index.locales.js?v=watch-transcript"></script>
+  <link rel="stylesheet" href="./style.css?v=noise">
+  <script defer src="./index.locales.js?v=noise"></script>
   <script defer src="./i18n.js"></script>
-  <script defer src="./site.js?v=teamwork"></script>
+  <script defer src="./site.js?v=noise"></script>
+  <script defer src="./noise.js"></script>
   <link rel="stylesheet" href="./opening.css">
   <script defer src="./opening.js"></script>
   <link rel="stylesheet" href="./watch.css?v=watch-transcript">
@@ -368,44 +369,81 @@
               <small data-i18n="captionNote">실시간 자막은 macOS 26 이상에서 기기에 설치된 음성 인식 언어로 제공됩니다.</small>
             </div>
             <button data-i18n-aria-label="openLive" class="screen" aria-label="실시간 녹음 화면 크게 보기">
-              <img data-screenshot="live" loading="lazy" data-i18n-alt="liveAlt" src="./assets/live.png" width="2100" height="1540" alt="KookaburraMe Mac 앱에서 실시간 자막과 녹음 시간을 확인하는 화면">
+              <img data-detail="2.4" data-screenshot="live" loading="lazy" data-i18n-alt="liveAlt" src="./assets/live.png" width="2100" height="1540" alt="KookaburraMe Mac 앱에서 실시간 자막과 녹음 시간을 확인하는 화면">
             </button>
+          </article>
+          <article id="noise-reduction" class="noise-scene" style="--tone:255 157 109">
+            <div class="story">
+              <p class="chapter"><span>02</span> <span data-i18n="noiseLabel">소음 제거</span></p>
+              <h2 data-i18n="noiseTitle">타닥타닥, 딸깍.<br>목소리는 또렷하게.</h2>
+              <p data-i18n="noiseInfo">녹음에 섞인 타이핑 소리와 마우스 클릭 소리가 거슬리나요? Mac에서 다시 들을 때 ‘소음 제거’ 강도를 바꿔 원본과 비교해 보세요.</p>
+              <small data-i18n="noiseNote">소음 제거는 재생할 때만 적용돼요. 원본 녹음과 전사문은 그대로 남아요.</small>
+            </div>
+            <div class="noise-window" role="group" aria-label="소음 제거 비교 체험" data-i18n-aria-label="noiseDemo">
+              <div class="noise-bar"><i aria-hidden="true"></i><img src="./assets/icon.png" width="26" height="26" alt="">KookaburraMe</div>
+              <div class="noise-body">
+                <div class="noise-heading"><svg aria-hidden="true"><use href="#wave"/></svg><strong data-i18n="meetingTitle">신제품 출시 회의</strong><span data-i18n="sample">예시</span></div>
+                <div class="noise-deck">
+                  <div class="noise-timeline">
+                    <div class="noise-wave" aria-hidden="true"></div>
+                    <input id="noise-seek" type="range" min="0" max="20" value="0" step="0.01" aria-label="재생 위치" data-i18n-aria-label="wSeek">
+                  </div>
+                  <div class="noise-times"><time>0:00</time><time>−0:20</time></div>
+                  <div class="noise-picker">
+                    <strong id="noise-label" data-i18n="noiseLabel">소음 제거</strong>
+                    <div role="group" aria-labelledby="noise-label">
+                      <button data-level="original" aria-pressed="true" data-i18n="noiseOriginal">원본</button>
+                      <button data-level="light" aria-pressed="false" data-i18n="noiseLight">약하게</button>
+                      <button data-level="standard" aria-pressed="false" data-i18n="noiseStandard">표준</button>
+                      <button data-level="strong" aria-pressed="false" data-i18n="noiseStrong">강하게</button>
+                    </div>
+                  </div>
+                  <div class="noise-controls">
+                    <button id="noise-back" data-i18n-aria-label="wRewind" aria-label="15초 뒤로"><svg aria-hidden="true"><use href="#w-skip"/></svg><span>15</span></button>
+                    <button id="noise-toggle" data-i18n-aria-label="noisePlay" aria-label="비교 음성 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
+                    <button id="noise-next" data-i18n-aria-label="wForward" aria-label="15초 앞으로"><svg aria-hidden="true"><use href="#w-skip"/></svg><span>15</span></button>
+                  </div>
+                </div>
+                <p id="noise-hint" aria-live="polite" data-i18n="noiseHint">재생을 누르고 ‘원본’과 ‘표준’을 번갈아 들어 보세요.</p>
+              </div>
+            </div>
           </article>
           <article style="--tone:102 163 255">
             <div class="story">
-              <p class="chapter"><span>02</span> <span data-i18n="speakerDetection">화자 자동 인식과 전사</span></p>
+              <p class="chapter"><span>03</span> <span data-i18n="speakerDetection">화자 자동 인식과 전사</span></p>
               <h2 data-i18n="speakerTitle">누가 말했는지,<br>언제 말했는지.</h2>
               <p data-i18n="speakerInfo">Mac이 목소리를 구분해 대화를 글로 옮기고, 이전에 등록한 화자의 이름을 자동으로 표시해요. 발언 옆의 시간을 누르면 그 순간부터 다시 들을 수 있어요.</p>
             </div>
             <button data-i18n-aria-label="openTranscript" class="screen" aria-label="화자별 전사 화면 크게 보기">
-              <img data-screenshot="transcript" loading="lazy" data-i18n-alt="transcriptAlt" src="./assets/transcript.png" width="2100" height="1540" alt="신제품 출시 회의의 발언이 화자 이름과 시간 순서로 정리된 녹음 보관함">
+              <img data-detail="2.05" data-screenshot="transcript" loading="lazy" data-i18n-alt="transcriptAlt" src="./assets/transcript.png" width="2100" height="1540" alt="신제품 출시 회의의 발언이 화자 이름과 시간 순서로 정리된 녹음 보관함">
             </button>
           </article>
           <article style="--tone:172 132 255">
             <div class="story">
-              <p class="chapter"><span>03</span> <span data-i18n="onDeviceSummary">온디바이스 AI 요약</span></p>
+              <p class="chapter"><span>04</span> <span data-i18n="onDeviceSummary">온디바이스 AI 요약</span></p>
               <h2 data-i18n="summaryTitle">금요일에 뭘<br>하기로 했더라?</h2>
               <p data-i18n="summaryInfo">회의 요약을 열면 결정 사항과 할 일, 아직 답이 필요한 질문이 보입니다. 녹음을 외부 서버에 올리지 않고 내 Mac에서 정리해요.</p>
             </div>
             <button data-i18n-aria-label="openSummary" class="screen" aria-label="AI 회의 요약 화면 크게 보기">
-              <img data-screenshot="summary" loading="lazy" data-i18n-alt="summaryAlt" src="./assets/summary.png" width="2100" height="1540" alt="제품 공개 일정과 담당자별 할 일, 라이브 방송 관련 질문이 담긴 AI 회의 요약">
+              <img data-detail="2.05" data-screenshot="summary" loading="lazy" data-i18n-alt="summaryAlt" src="./assets/summary.png" width="2100" height="1540" alt="제품 공개 일정과 담당자별 할 일, 라이브 방송 관련 질문이 담긴 AI 회의 요약">
             </button>
           </article>
           <article style="--tone:90 210 202">
             <div class="story">
-              <p class="chapter"><span>04</span> <span data-i18n="followUp">후속 업무</span></p>
+              <p class="chapter"><span>05</span> <span data-i18n="followUp">후속 업무</span></p>
               <h2 data-i18n="followTitle">회의가 끝나도<br>약속은 남도록.</h2>
               <p data-i18n="followInfo">AI가 회의에서 나온 할 일과 미결 사항을 자동으로 분류해요. 담당자와 기한을 확인해 목록에 추가하고, 끝낸 일은 한꺼번에 완료로 표시하세요.</p>
               <a href="#demo"><span data-i18n="tryMeeting">같은 회의로 체험하기</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
             <button data-i18n-aria-label="openTasks" class="screen" aria-label="후속 업무 화면 크게 보기">
-              <img data-screenshot="work" loading="lazy" data-i18n-alt="tasksAlt" src="./assets/work.png" width="2100" height="1540" alt="회의에서 정한 할 일을 담당자와 기한별로 관리하는 후속 업무 화면">
+              <img data-detail="1.79" data-screenshot="work" loading="lazy" data-i18n-alt="tasksAlt" src="./assets/work.png" width="2100" height="1540" alt="회의에서 정한 할 일을 담당자와 기한별로 관리하는 후속 업무 화면">
             </button>
           </article>
         </div>
         <div class="tour-foot">
           <div data-i18n-aria-label="selectScreen" class="steps" role="group" aria-label="앱 화면 선택">
             <button data-i18n="record">녹음</button>
+            <button data-i18n="noiseLabel">소음 제거</button>
             <button data-i18n="transcribe">전사</button>
             <button data-i18n="aiSummary">AI 요약</button>
             <button data-i18n="followUp">후속 업무</button>
