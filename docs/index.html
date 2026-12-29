@@ -14,13 +14,13 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./style.css?v=word-map">
-  <script defer src="./index.locales.js?v=watch-playback"></script>
+  <script defer src="./index.locales.js?v=watch-player"></script>
   <script defer src="./i18n.js"></script>
   <script defer src="./site.js?v=teamwork"></script>
   <link rel="stylesheet" href="./opening.css">
   <script defer src="./opening.js"></script>
-  <link rel="stylesheet" href="./watch.css?v=watch-playback">
-  <script defer src="./watch.js?v=watch-playback"></script>
+  <link rel="stylesheet" href="./watch.css?v=watch-player">
+  <script defer src="./watch.js?v=watch-player"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,6 +29,7 @@
     <symbol id="watch-icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4m4-10v3M12 9v3l2 1"/></symbol>
     <symbol id="w-list-icon" viewBox="0 0 24 24"><path d="M3 6h.1M3 12h.1M3 18h.1M8 6h13M8 12h13M8 18h13"/></symbol>
     <symbol id="w-pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="w-skip" viewBox="0 0 32 32"><path d="M13 5a12 12 0 1 1-8 8M18 1l-5 4 5 4"/></symbol>
     <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
   </svg>
   <header>
@@ -166,7 +167,7 @@
             </button>
             <button data-scene="list" aria-pressed="false" aria-controls="w-stage">
               <svg aria-hidden="true"><use href="#w-list-icon"/></svg>
-              <span data-i18n="wHistory"><strong>방금 녹음한 말, 손목에서 다시 듣기</strong>녹음 목록에서 날짜와 시각, 길이를 확인하세요. 듣고 싶은 항목을 누르면 바로 재생돼요.</span>
+              <span data-i18n="wHistory"><strong>방금 녹음한 말, 손목에서 다시 듣기</strong>iPhone이 없어도 목록에서 녹음을 누르면 플레이어가 열리고 바로 재생돼요. 15초씩 앞뒤로 이동해 원하는 대목을 찾아보세요.</span>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
             <button data-scene="transfer" aria-pressed="false" aria-controls="w-stage">
@@ -205,7 +206,23 @@
                   <div class="w-history" hidden>
                     <div><button id="w-back" aria-label="녹음 화면으로 돌아가기" data-i18n-aria-label="wBack"><svg aria-hidden="true"><use href="#arrow"/></svg></button><b data-i18n="wList">녹음 목록</b></div>
                     <ol data-i18n-aria-label="wList" aria-label="녹음 목록"></ol>
-                    <audio id="w-audio" preload="none"></audio>
+                  </div>
+                  <div class="w-player" role="group" aria-labelledby="w-player-title w-date" hidden>
+                    <div class="w-player-nav">
+                      <button id="w-return" data-i18n-aria-label="wReturn" aria-label="녹음 목록으로 돌아가기"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                      <b id="w-player-title" data-i18n="wPlayer">녹음 재생</b>
+                    </div>
+                    <div id="w-date"><small></small><strong></strong></div>
+                    <div class="w-progress">
+                      <input id="w-seek" type="range" min="0" step="1" value="0" aria-label="재생 위치" data-i18n-aria-label="wSeek">
+                      <time id="w-current">00:00</time><time id="w-duration"></time>
+                    </div>
+                    <div class="w-transport">
+                      <button id="w-rewind" data-i18n-aria-label="wRewind" aria-label="15초 뒤로"><svg aria-hidden="true"><use href="#w-skip"/></svg><span>15</span></button>
+                      <button id="w-toggle" aria-label="재생" data-i18n-aria-label="wPlayClip"><svg aria-hidden="true"><use href="#play"/></svg></button>
+                      <button id="w-forward" data-i18n-aria-label="wForward" aria-label="15초 앞으로"><svg aria-hidden="true"><use href="#w-skip"/></svg><span>15</span></button>
+                    </div>
+                    <audio id="w-audio" preload="auto"></audio>
                   </div>
                 </div>
               </div>
@@ -223,7 +240,7 @@
               </div>
             </div>
           </div>
-          <figcaption><strong aria-live="polite" id="w-hint"></strong><span data-i18n="wDemo">예시 음성을 사용하며 실제 녹음이나 전송은 하지 않아요.</span></figcaption>
+          <figcaption><strong aria-live="polite" id="w-hint"></strong><span data-i18n="wDemo">예시 음성이 반복되며 실제 녹음이나 전송은 하지 않아요.</span></figcaption>
         </figure>
       </div>
     </section>
@@ -587,7 +604,7 @@
     <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
       <h2 data-i18n="faqTitle" id="faq-title">자주 묻는 질문.</h2>
       <details><summary data-i18n="devicesQuestion">어떤 기기에서 사용할 수 있나요?</summary><p data-i18n="devicesAnswer">현재 개발 버전은 Apple Silicon이 탑재된 macOS 15 이상 Mac을 대상으로 합니다. iPhone용 녹음 앱 KookRecorder는 iOS 27 이상에서 Mac과 연결해 사용합니다. 전사와 요약은 Mac에서 처리합니다. iPad도 지원할 예정이며 Apple Watch 앱도 출시할 예정입니다.</p></details>
-      <details><summary data-i18n="wQuestion">iPhone을 두고 나가도 Apple Watch로 녹음할 수 있나요?</summary><p data-i18n="wAnswer">출시 예정인 Apple Watch 앱은 설치 후 iPhone이 근처에 없어도 녹음할 수 있도록 준비하고 있어요. 워치에서 저장한 기록을 바로 확인하고, 연결이 돌아오면 자동으로 전송해요. iPhone에 저장됐다는 확인을 받을 때까지 워치에 원본을 보관해요. <a href="./guide.html#watch">Apple Watch 가이드</a></p></details>
+      <details><summary data-i18n="wQuestion">iPhone을 두고 나가도 Apple Watch로 녹음할 수 있나요?</summary><p data-i18n="wAnswer">출시 예정인 Apple Watch 앱에서는 iPhone이 근처에 없어도 녹음하고 다시 들을 수 있어요. 다시 연결되면 iPhone으로 자동 전송하고, 전송이 끝난 뒤에도 워치에 녹음 원본을 보관해요. <a href="./guide.html#watch">Apple Watch 가이드</a></p></details>
       <details><summary data-i18n="macQuestion">Mac만 있어도 녹음할 수 있나요?</summary><p data-i18n="macAnswer">네. 마이크와 Mac에서 재생되는 소리를 따로 또는 함께 녹음할 수 있습니다. 화상 회의에서는 두 입력을 함께 선택해 내 목소리와 상대의 목소리를 모두 담으세요. 처음에는 macOS에서 해당 녹음 권한을 허용해야 합니다.</p></details>
       <details><summary data-i18n="pairQuestion">iPhone 연결과 제어 센터 설정은 어떻게 하나요?</summary>
         <p data-i18n="pairAnswer">Mac의 설정에서 ‘iPhone 녹음 수신’을 켜고 연결 QR을 표시하세요. iPhone의 KookRecorder로 스캔한 뒤 두 기기의 여섯 자리 숫자가 같으면 Mac에서 승인하세요.</p>
