@@ -500,7 +500,42 @@ footer p a {margin-left:6px;color:#c6baff;text-decoration:underline;text-underli
 }
 .screen img {display:block;width:100%;height:auto}
 .pinned .screen img {transform:scale(var(--detail,1))}
-.scenes [data-screenshot="live"] {transform-origin:32% 54%}
+.notes-link {display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--accent);font-size:16px;font-weight:600}
+.notes-link svg {width:15px}
+.notes-link:hover,#moments .story a:hover {text-decoration:underline}
+/* Both close-ups use the same unmodified 2135 × 1682 Mac screenshot as the zoom viewer. */
+.notes-screen {
+  width:min(100%,100svh);isolation:isolate;overflow:visible;background:none;
+  box-shadow:none;container-type:inline-size
+}
+.notes-screen img {width:86%}
+.notes-panel,.notes-actions {
+  position:absolute;right:0;background-image:url("./assets/recording-notes.png");background-repeat:no-repeat;
+  background-size:calc(2135 / var(--w) * 100%) auto;
+  background-position:calc(var(--x) / (2135 - var(--w)) * 100%) calc(var(--y) / (1682 - var(--h)) * 100%);
+  aspect-ratio:var(--w) / var(--h);
+  box-shadow:0 0 0 2px #ff9ac4,0 1.8cqw 5cqw #32091d44,0 .3cqw 1cqw #32091d22
+}
+/* Source pixels for the 01:53 note, 04:37 chart and the two recording controls. */
+.notes-panel {
+  --x:1366;--y:441;--w:500;--h:433;
+  top:14%;width:46%;border-radius:1.7cqw;outline:clamp(3px,.65cqw,6px) solid white;
+  box-shadow:0 0 0 calc(clamp(3px,.65cqw,6px) + 2px) #ff9ac4,0 1.8cqw 5cqw #32091d55,0 .3cqw 1cqw #32091d22
+}
+.notes-actions {
+  --x:1792;--y:1399;--w:284;--h:55;
+  top:79%;width:40%;border-radius:4cqw
+}
+.notes-screen.screen:after {left:3.4%;right:auto;bottom:7%}
+@media(max-width:900px),(max-aspect-ratio:1/1) {
+  #moments .story h2+p {font-size:clamp(15px,1.98svh,17px)}
+  #moments .story a {font-size:15px}
+}
+@media(max-width:540px) {
+  #moments .story h2 {font-size:28px;margin:10px 0}
+  #moments .story h2+p {font-size:15px;line-height:1.47}
+  #moments .story small {font-size:11.5px}
+}
 .scenes [data-screenshot="transcript"] {transform-origin:69% 77%}
 .scenes [data-screenshot="summary"] {transform-origin:70% 79%}
 .scenes [data-screenshot="work"] {transform-origin:20% 42%}

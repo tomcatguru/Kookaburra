@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="./style.css?v=noise">
-  <script defer src="./index.locales.js?v=noise"></script>
+  <link rel="stylesheet" href="./style.css?v=notes">
+  <script defer src="./index.locales.js?v=notes"></script>
   <script defer src="./i18n.js"></script>
   <script defer src="./site.js?v=noise"></script>
   <script defer src="./noise.js"></script>
@@ -346,6 +346,7 @@
               <dt data-i18n="owners">담당자별 할 일</dt>
               <dd data-i18n="assignments"><strong>현우</strong> · 수요일까지 소개 영상 완성<br><strong>수아</strong> · 목요일 오전 뉴스레터 예약</dd>
             </dl>
+            <a class="notes-link" href="#moments"><span data-i18n="notesLink">회의 중 노트와 화면 캡처 활용하기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
         </div>
         <details>
@@ -361,15 +362,18 @@
     <section data-i18n-aria-label="tour" id="features" aria-label="KookaburraMe Mac 앱 화면 둘러보기">
       <div class="tour">
         <div class="scenes">
-          <article style="--tone:255 102 155">
+          <article id="moments" style="--tone:255 102 155">
             <div class="story">
               <p class="chapter"><span>01</span> <span data-i18n="captions">녹음과 실시간 자막</span></p>
-              <h2 data-i18n="recordTitle">받아쓰는 대신,<br>한 번 더 질문하세요.</h2>
-              <p data-i18n="recordInfo">유튜브 강의는 Mac에서 재생되는 소리만, 줌 회의는 내 마이크 소리까지 함께 녹음하세요. 방금 놓친 한마디는 실시간 자막으로 바로 확인할 수 있어요.</p>
+              <h2 data-i18n="recordTitle">그 그래프, 어떻게<br>설명했더라?</h2>
+              <p data-i18n="recordInfo">Zoom 회의 중 눈에 띈 그래프는 캡처하고, 떠오른 질문은 Markdown 노트로 적어 두세요. 실시간 자막 옆 ‘기록’에 시간순으로 모여요. 회의가 끝나면 노트나 캡처에서 그때의 설명을 다시 들을 수 있어요.</p>
+              <a href="./guide.html#moments"><span data-i18n="notesGuide">노트와 화면 캡처 사용법</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <small data-i18n="captionNote">실시간 자막은 macOS 26 이상에서 기기에 설치된 음성 인식 언어로 제공됩니다.</small>
             </div>
-            <button data-i18n-aria-label="openLive" class="screen" aria-label="실시간 녹음 화면 크게 보기">
-              <img data-detail="2.4" data-screenshot="live" loading="lazy" data-i18n-alt="liveAlt" src="./assets/live.png" width="2100" height="1540" alt="KookaburraMe Mac 앱에서 실시간 자막과 녹음 시간을 확인하는 화면">
+            <button data-i18n-aria-label="openLive" class="screen notes-screen" aria-label="Mac 녹음 화면 원본 크게 보기" aria-haspopup="dialog">
+              <img data-detail="1" loading="lazy" data-i18n-alt="liveAlt" src="./assets/recording-notes.png" width="2135" height="1682" alt="실시간 자막 옆에 이미지 아이콘이 표시되고 오른쪽 기록 패널에 시각별 노트와 그래프 캡처가 모인 Mac 녹음 화면">
+              <span class="notes-panel" aria-hidden="true"></span>
+              <span class="notes-actions" aria-hidden="true"></span>
             </button>
           </article>
           <article id="noise-reduction" class="noise-scene" style="--tone:255 157 109">
