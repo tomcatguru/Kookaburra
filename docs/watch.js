@@ -6,7 +6,7 @@
     {day:'wToday', stamp:'08:46', length:73, clip:0},
     {day:'wYesterday', stamp:'15:10', length:1246, clip:1},
     {day:'wDec26', stamp:'11:02', length:18, clip:2},
-    {day:'wDec24', stamp:'18:20', length:94, clip:0}
+    {day:'wDec24', stamp:'18:20', length:94, clip:0, archived:true}
   ];
   let scene = 'record', session, tick, saved, timer;
   const pad = n => String(n).padStart(2, '0');
@@ -21,7 +21,12 @@
   const audio = $('#w-audio');
   const seek = $('#w-seek');
   const toggle = $('#w-toggle');
-  const log = $('.w-history ol');
+  const sheet = $('.w-sheet');
+  const mini = $('.w-mini');
+  const miniToggle = $('#w-mini-toggle');
+  const rate = $('#w-rate');
+  const timeline = $('.w-progress');
+  const transport = $('.w-transport');
   let player = null;
 
   // The demo repeats the three existing excerpts over each recording's timeline.
@@ -71,7 +76,9 @@
     seek.style.setProperty('--progress', (100 * seconds / player.record.length) + '%');
     const time = formatTime(seconds);
     $('#w-current').textContent = time;
-    seek.setAttribute('aria-valuetext', time + ' / ' + formatTime(player.record.length));
+    const times = time + ' / ' + formatTime(player.record.length);
+    seek.setAttribute('aria-valuetext', times);
+    if (player.phone) $('#w-expand small').textContent = times;
   }
 
   function controls() {
@@ -81,11 +88,13 @@
     const action = failed ? 'wRetry' : busy ? 'wLoading' : ended ? 'wReplay' :
       running ? 'wPauseClip' : position ? 'wResumeClip' : 'wPlayClip';
     const hint = failed ? 'wClipError' : busy ? 'wLoading' : ended ? 'wClipEnded' :
-      running ? 'wClipPlaying' : 'wClipPaused';
-    toggle.disabled = busy;
+      player.collapsed ? 'wMiniHint' : running ? 'wClipPlaying' : 'wClipPaused';
+    for (const button of [toggle, miniToggle]) {
+      button.disabled = busy;
+      button.setAttribute('aria-label',translate(action));
+      button.querySelector('use').setAttribute('href', running && !busy ? '#w-pause-icon' : '#play');
+    }
     $('#w-rewind').disabled = $('#w-forward').disabled = seek.disabled = busy || failed;
-    toggle.setAttribute('aria-label',translate(action));
-    toggle.querySelector('use').setAttribute('href', running && !busy ? '#w-pause-icon' : '#play');
     if (player.hint !== hint) $('#w-hint').textContent = translate(hint);
     player.hint = hint;
   }
@@ -150,6 +159,7 @@
 
   audio.onloadedmetadata = () => {
     if (!player || !player.loading) return;
+    audio.playbackRate = player.phone ? Number(rate.value) : 1;
     if (player.offset) audio.currentTime = player.offset;
     player.loading = false;
     player.ready = true;
@@ -179,52 +189,101 @@
   seek.oninput = () => jump(seek.valueAsNumber);
   $('#w-rewind').onclick = () => jump(player.position - 15);
   $('#w-forward').onclick = () => jump(player.position + 15);
-  toggle.onclick = () => {
+  rate.onchange = () => {
+    $('#w-rate-value').textContent = rate.selectedOptions[0].textContent;
+    if (player?.phone) audio.playbackRate = Number(rate.value);
+  };
+  toggle.onclick = miniToggle.onclick = () => {
     if (player.running) pauseAudio();
     else jump(player.position >= player.record.length ? 0 : player.position, true);
   };
 
+  function setCollapsed(collapsed) {
+    player.collapsed = collapsed;
+    sheet.hidden = collapsed;
+    mini.hidden = !collapsed;
+    $('.w-pane').inert = !collapsed;
+    if (collapsed) {
+      const {log, button} = player;
+      const offset = button.getBoundingClientRect().top - log.getBoundingClientRect().top;
+      if (offset < 0) log.scrollTop += offset;
+      else if (offset + button.offsetHeight > log.clientHeight) {
+        log.scrollTop += offset + button.offsetHeight - log.clientHeight;
+      }
+    }
+    controls();
+    $(collapsed ? '#w-expand' : '#w-collapse').focus({preventScroll:true});
+  }
+
   function openPlayer(button, record) {
-    if (player) return;
-    player = {record, button, top:log.scrollTop, request:0};
+    if (player?.record === record && player.collapsed) {
+      setCollapsed(false);
+      return;
+    }
+    const phone = scene === 'transfer';
+    const log = button.closest('ol');
+    const top = log.scrollTop;
+    if (player) closePlayer();
+    player = {record, button, phone, log, top, request:0};
     log.querySelector('.selected')?.classList.remove('selected');
     button.classList.add('selected');
-    $('.w-history').hidden = true;
-    $('.w-player').hidden = false;
-    $('#w-date small').textContent = translate(record.day);
-    $('#w-date strong').textContent = record.stamp;
+    if (phone) {
+      // Use one audio session for the full sheet and the mini player.
+      $('.w-phone-controls').append(timeline, transport);
+      $('#w-phone-date').textContent = translate(record.day) + ' · ' + record.stamp;
+      $('#w-expand b').textContent = 'Watch · ' + record.stamp;
+    } else {
+      $('.w-history').hidden = true;
+      $('.w-player').hidden = false;
+      $('#w-date small').textContent = translate(record.day);
+      $('#w-date strong').textContent = record.stamp;
+    }
     $('#w-duration').textContent = formatTime(record.length);
     seek.max = record.length;
-    $('#w-return').focus({preventScroll:true});
     jump(0, true);
+    if (phone) setCollapsed(false);
+    else $('#w-return').focus({preventScroll:true});
   }
 
   function closePlayer(restore = false) {
     if (!player) return;
-    const {button, top} = player;
+    const {button, phone, log, top, collapsed} = player;
+    const scrollTop = collapsed ? log.scrollTop : top;
     player = null;
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
-    $('.w-player').hidden = true;
-    if (restore) {
+    if (phone) {
+      sheet.hidden = mini.hidden = true;
+      $('.w-pane').inert = false;
+      $('.w-player').append(timeline, transport);
+      button.classList.remove('selected');
+    } else {
+      $('.w-player').hidden = true;
       $('.w-history').hidden = false;
-      log.scrollTop = top;
+    }
+    if (restore) {
+      log.scrollTop = scrollTop;
       button.focus({preventScroll:true});
-      $('#w-hint').textContent = translate('wListHint');
+      $('#w-hint').textContent = translate(phone ? 'wPhoneHint' : 'wListHint');
     }
   }
   $('#w-return').onclick = () => closePlayer(true);
-  $('.w-glass').addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
+  $('#w-collapse').onclick = () => setCollapsed(true);
+  $('#w-expand').onclick = () => setCollapsed(false);
+  for (const button of document.querySelectorAll('#watch [data-w-close]')) {
+    button.onclick = () => closePlayer(true);
+  }
+  $('#w-stage').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.target === rate) return;
     if (player) closePlayer(true);
     else if (scene === 'list') select('record','#w-start');
   });
 
   function populate(phone) {
-    if (!phone) cacheSamples();
+    cacheSamples();
     const list = $(phone ? '.w-pane ol' : '.w-history ol');
-    const rows = phone ? history.slice(0,3) : history;
+    const rows = phone ? history.filter(record => !record.archived) : history;
     list.replaceChildren(...rows.map(record => {
       const row = document.createElement('li');
       const label = document.createElement('span');
@@ -233,18 +292,14 @@
       label.append(day, (phone ? 'Watch · ' : '') + record.stamp);
       const time = document.createElement('time');
       time.textContent = formatTime(record.length);
-      if (phone) {
-        row.append(label, time);
-      } else {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'w-track';
-        button.innerHTML = '<svg aria-hidden="true"><use href="#play"/></svg>';
-        button.setAttribute('aria-label',[translate('wPlayClip'),day.textContent,record.stamp,time.textContent].join(' · '));
-        button.append(label, time);
-        button.onclick = () => openPlayer(button, record);
-        row.append(button);
-      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'w-track';
+      button.innerHTML = '<svg aria-hidden="true"><use href="#play"/></svg>';
+      button.setAttribute('aria-label',[translate('wPlayClip'),day.textContent,record.stamp,time.textContent].join(' · '));
+      button.append(label, time);
+      button.onclick = () => openPlayer(button, record);
+      row.append(button);
       return row;
     }));
     list.scrollTop = 0;
@@ -285,7 +340,7 @@
   }
   for (const button of choices) {
     button.onclick = () => {
-      if (player && button.dataset.scene === 'list') closePlayer(true);
+      if (player && button.dataset.scene === scene) closePlayer(true);
       else select(button.dataset.scene);
       if (matchMedia('(max-width:760px)').matches) $('#w-stage').scrollIntoView({block:'nearest'});
     };

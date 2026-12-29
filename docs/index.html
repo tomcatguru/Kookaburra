@@ -14,13 +14,13 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./style.css?v=word-map">
-  <script defer src="./index.locales.js?v=watch-player"></script>
+  <script defer src="./index.locales.js?v=phone-player"></script>
   <script defer src="./i18n.js"></script>
   <script defer src="./site.js?v=teamwork"></script>
   <link rel="stylesheet" href="./opening.css">
   <script defer src="./opening.js"></script>
-  <link rel="stylesheet" href="./watch.css?v=watch-player">
-  <script defer src="./watch.js?v=watch-player"></script>
+  <link rel="stylesheet" href="./watch.css?v=phone-player">
+  <script defer src="./watch.js?v=phone-player"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,6 +30,7 @@
     <symbol id="w-list-icon" viewBox="0 0 24 24"><path d="M3 6h.1M3 12h.1M3 18h.1M8 6h13M8 12h13M8 18h13"/></symbol>
     <symbol id="w-pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
     <symbol id="w-skip" viewBox="0 0 32 32"><path d="M13 5a12 12 0 1 1-8 8M18 1l-5 4 5 4"/></symbol>
+    <symbol id="w-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
     <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
   </svg>
   <header>
@@ -172,7 +173,7 @@
             </button>
             <button data-scene="transfer" aria-pressed="false" aria-controls="w-stage">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
-              <span data-i18n="wTransfer"><strong>다시 연결되면 iPhone으로 자동 전송</strong>앱을 열지 않아도 녹음이 iPhone을 거쳐 미리 연결한 Mac까지 전송돼요. iPhone의 Watch 탭에서 다시 듣고, Mac에서 전사문을 읽어 보세요.</span>
+              <span data-i18n="wTransfer"><strong>다시 연결되면 iPhone으로 자동 전송</strong>앱을 열지 않아도 녹음이 iPhone을 거쳐 미리 연결한 Mac까지 전송돼요. iPhone의 Watch 탭에서 녹음을 누르면 전용 플레이어로 바로 들을 수 있어요.</span>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
           </div>
@@ -222,7 +223,6 @@
                       <button id="w-toggle" aria-label="재생" data-i18n-aria-label="wPlayClip"><svg aria-hidden="true"><use href="#play"/></svg></button>
                       <button id="w-forward" data-i18n-aria-label="wForward" aria-label="15초 앞으로"><svg aria-hidden="true"><use href="#w-skip"/></svg><span>15</span></button>
                     </div>
-                    <audio id="w-audio" preload="auto"></audio>
                   </div>
                 </div>
               </div>
@@ -233,12 +233,43 @@
               <div class="w-pane">
                 <strong>Watch</strong>
                 <div class="w-pair"><svg aria-hidden="true"><use href="#watch-icon"/></svg><span data-i18n="wPaired">Apple Watch 연결됨</span></div>
-                <ol></ol>
+                <ol aria-label="Apple Watch"></ol>
+                <div class="w-mini" hidden>
+                  <button id="w-expand" data-i18n-aria-label="wExpand" aria-label="플레이어 펼치기">
+                    <svg aria-hidden="true"><use href="#wave"/></svg>
+                    <span><b></b><small></small></span>
+                  </button>
+                  <button id="w-mini-toggle"><svg aria-hidden="true"><use href="#play"/></svg></button>
+                  <button data-w-close data-i18n-aria-label="wDismiss" aria-label="재생 종료"><svg aria-hidden="true"><use href="#w-cross"/></svg></button>
+                </div>
               </div>
               <div class="w-dock" aria-hidden="true">
                 <span data-i18n="wRecent">최근</span><span data-i18n="wBrowse">탐색</span><i></i><span data-i18n="wSearch">검색</span><b>Watch</b>
               </div>
+              <div class="w-sheet" role="group" aria-labelledby="w-phone-title w-phone-date" hidden>
+                <div class="w-sheet-nav">
+                  <button id="w-collapse" data-i18n-aria-label="wCollapse" aria-label="플레이어 접기"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                  <strong id="w-phone-title" data-i18n="wPlayer">녹음 재생</strong>
+                  <button data-w-close data-i18n-aria-label="wDismiss" aria-label="재생 종료"><svg aria-hidden="true"><use href="#w-cross"/></svg></button>
+                </div>
+                <div class="w-source">
+                  <strong><svg aria-hidden="true"><use href="#watch-icon"/></svg>Apple Watch</strong>
+                  <span id="w-phone-date"></span>
+                </div>
+                <div class="w-phone-controls"></div>
+                <label class="w-speed">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M5 13h1m1-6 1 1m4-4v1m6 8h1"/><circle cx="12" cy="14" r="1.4"/></svg>
+                  <span data-i18n="wRate" aria-hidden="true">재생 속도</span>
+                  <b aria-hidden="true" id="w-rate-value">1×</b>
+                  <select id="w-rate" data-i18n-aria-label="wRate" aria-label="재생 속도">
+                    <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+                  </select>
+                </label>
+              </div>
             </div>
+            <audio id="w-audio" preload="auto"></audio>
           </div>
           <figcaption><strong aria-live="polite" id="w-hint"></strong><span data-i18n="wDemo">예시 음성이 반복되며 실제 녹음이나 전송은 하지 않아요.</span></figcaption>
         </figure>

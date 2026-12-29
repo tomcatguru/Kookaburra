@@ -80,7 +80,7 @@
 #w-stage li {display:flex;align-items:center;justify-content:space-between;padding:.52em .15em;font-weight:600;font-variant-numeric:tabular-nums;text-align:left}
 .w-history ol {flex:1;min-height:0}
 #w-stage .w-history li {height:calc(100% / 3);padding:0}
-.w-history button.w-track {
+.w-track {
   display:flex;align-items:center;gap:.62em;width:100%;height:100%;position:relative;
   text-align:left;padding:0 .45em;border-radius:.8em;outline-offset:-3px
 }
@@ -129,7 +129,7 @@
 #w-stage figcaption {font-size:14px;color:#adaab9;line-height:1.55;margin:24px auto 0;text-wrap:balance}
 #w-hint {display:block;color:#eeebfa;font-size:16px;margin-bottom:4px;font-weight:600}
 .w-phone {
-  font-size:.92em;width:17em;background:#7c214d;border-radius:2.6em;overflow:hidden;border:.42em solid #080809;
+  position:relative;font-size:.95em;width:17em;background:#7c214d;border-radius:2.6em;overflow:hidden;border:.42em solid #080809;
   box-shadow:0 0 0 1px #aaa,0 0 0 3px #535056,0 20px 48px #000b
 }
 .w-bar {padding:.7em 1.65em;font-size:.85em;font-weight:bold}
@@ -138,14 +138,57 @@
 .w-brand,.w-pair {justify-content:start;gap:.5em;font-weight:bold}
 .w-brand {margin:.6em .9em 1.1em;font-size:.93em}
 .w-brand img {border-radius:24%}
-.w-pane {text-align:left;background:#212126;border-radius:1.3em 1.3em 0 0;padding:1em;height:21.5em}
-.w-pane strong {font-size:1.72em}
+.w-pane {text-align:left;background:#212126;border-radius:1.3em 1.3em 0 0;padding:1em .8em .45em;height:21.5em;display:flex;flex-direction:column}
+.w-pane>strong {font-size:1.72em}
 .w-pair {font-size:.82em;margin:1.2em 0 .8em;padding:.85em;background:#382b36;border-radius:.8em}
-#w-stage .w-pane li {font-size:.91em;padding:1em 0;gap:.6em}
-#w-stage .w-pane li:before {content:"";width:.75em;height:.9em;background:var(--pink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.w-pane ol {flex:1;min-height:0;margin:0;overscroll-behavior:contain}
+#w-stage .w-pane li {font-size:.95em;padding:0;height:calc(100% / 3);min-height:44px}
+#w-stage .w-pane:has(.w-mini:not([hidden])) li {height:50%}
+.w-pane .w-track {padding:0 .22em;gap:.46em}
+.w-pane .w-track:is(:hover,:focus-visible,.selected) {background:#3a2a34}
+.w-pane .w-track svg {background:#492e3e}
 #w-stage .w-pane li time {margin-left:auto;color:#c4c4ce}
 .w-dock {background:#292931;padding:1em 1em 1.8em;font-size:.78em;border-top:1px solid #ffffff20}
 .w-dock i {width:3.3em;height:3.3em}
+
+/* iPhone playback sheet and collapsed player share the same timeline. */
+.w-sheet {
+  position:absolute;inset:auto 0 0;display:flex;flex-direction:column;justify-content:space-between;
+  height:81%;padding:.65em .9em 1.55em;border-radius:1.65em 1.65em 0 0;
+  background:linear-gradient(#323038,#222227 78%);box-shadow:0 0 0 1px #ffffff18,0 -12px 40px #0005,0 0 0 50em #0006;
+  font-variant-numeric:tabular-nums;--blue:var(--pink)
+}
+.w-sheet:before {content:"";position:absolute;top:.46em;left:40%;width:20%;height:.26em;border-radius:1em;background:#ffffff45}
+.w-sheet-nav,.w-mini,.w-source strong,.w-speed,#w-expand {display:flex;align-items:center}
+.w-sheet-nav {justify-content:space-between;margin:0 -.42em}
+.w-sheet-nav strong {font-size:.98em}
+.w-sheet-nav button,.w-mini button {display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--pink);border-radius:1em}
+.w-sheet-nav button:hover,.w-mini button:hover {background:#ffffff0c}
+.w-sheet-nav button svg {width:1.42em;height:1.42em}
+#w-collapse svg {transform:rotate(90deg)}
+.w-source strong {justify-content:center;gap:.28em;font-size:1.22em}
+.w-source svg {color:var(--pink);stroke-width:1.6}
+#w-phone-date {display:block;color:#cecad2;font-size:.94em;margin-top:.46em}
+.w-phone-controls {display:grid;gap:1.4em}
+.w-phone-controls .w-progress {margin:0 .25em}
+.w-phone-controls .w-progress time {color:#d6d4dc;font-weight:500;font-size:.88em}
+.w-phone-controls .w-transport {justify-content:space-around}
+.w-phone-controls .w-transport button {color:var(--pink);box-shadow:none}
+.w-phone-controls #w-toggle,#w-mini-toggle svg {background:#b32364;color:white}
+.w-phone-controls #w-toggle:hover {background:#cf387b}
+.w-speed {align-self:center;position:relative;gap:.45em;padding:.65em .85em;min-height:42px;background:#ffffff0e;color:var(--pink);border-radius:2em;font-size:.86em;font-weight:600}
+.w-speed:focus-within {outline:2px solid var(--pink)}
+.w-speed:after {content:"";border:solid currentColor;border-width:0 1.6px 1.6px 0;width:.4em;height:.4em;transform:translateY(-.1em) rotate(45deg)}
+#w-rate-value {color:white}
+#w-rate {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.w-speed:has(select:hover) {background:#ffffff1a}
+.w-mini {flex:none;justify-content:space-between;margin:.3em -.48em 0;padding:.18em .08em .18em .55em;background:#383339;border-radius:1.25em}
+#w-expand {flex:1;gap:.35em;text-align:left;font-size:.84em}
+#w-expand b {color:#fff}
+#w-expand small {font-size:.93em;margin-top:.2em;font-variant-numeric:tabular-nums;color:#d5cdd5}
+#w-mini-toggle svg {width:2.3em;height:2.3em;padding:.52em;border-radius:50%}
+.w-mini [data-w-close] {min-width:2.2em;color:#e0dae1}
+.w-phone button:focus-visible {outline-offset:-2px}
 @media (min-width:1101px) and (max-width:1260px) {
   header .wrap {width:94%;gap:15px}
   #menu {gap:15px}
