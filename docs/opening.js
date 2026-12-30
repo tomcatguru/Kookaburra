@@ -1,6 +1,11 @@
 (()=>{
 const root=document.getElementById("km-review"), app=root.querySelector("#km-app"), modal=document.getElementById("meeting-preview")
-const s={lang:0,quote:0,saved:false,task1:false,task2:false}
+const s={
+ lang:0, quote:0,
+ get saved(){return followUp.classList.contains('resolved')},
+ get task1(){return taskInputs[0].checked},
+ get task2(){return taskInputs[1].checked}
+}
 // Localized sample audio: the first digit selects ko/en/ja, the second selects the line.
 const source=i=>'./voices/v'+s.lang+i+'.aac'
 const t=(...items)=>items[s.lang]
@@ -115,7 +120,7 @@ function render(){
  app.lang=document.documentElement.lang
  app.innerHTML=demo()
  if(mode==='done')paint()
- if(key||task)(app.querySelector(task?'[data-task='+task+']':'[data-k='+key+']')||app.querySelector('.primary'))?.focus({preventScroll:true})
+ if((key||task) && !modalFinish.contains(document.activeElement))(app.querySelector(task?'[data-task='+task+']':'[data-k='+key+']')||app.querySelector('.primary'))?.focus({preventScroll:true})
 }
 root.addEventListener('click',e=>{
  const k=e.target.closest('button')?.dataset.k
@@ -128,14 +133,14 @@ root.addEventListener('click',e=>{
   return
  }
  silence()
- if(k==='save')s.saved=true
- if(k==='reset'){s.saved=s.task1=s.task2=false;s.quote=0}
+ if(k==='save')setDecision(true)
+ if(k==='reset'){resetMeeting();s.quote=0}
  if(k.startsWith('line'))s.quote=i
  render()
 })
 root.addEventListener('change',e=>{
  if(!e.target.dataset.task)return
- s[e.target.dataset.task]=e.target.checked
+ setTask(Number(e.target.dataset.task.slice(-1))-1,e.target.checked)
  render()
 })
 
@@ -195,18 +200,58 @@ function playPart(i){
  draw()
 }
 snippet.onclick=()=>{if(snippet.classList.contains('on'))endClip();else playPart(3)}
-function showExample(i,play){
+
+// Start with the two relevant quotes. Full playback is always user initiated.
+const shortView=modal.querySelector('.question')
+const clip=new Audio()
+let selectedClip
+function clearQuote(){
+ clip.pause()
+ if(selectedClip)selectedClip.lastElementChild.textContent=translate('listenQuote')
+ selectedClip=null
+}
+clip.onended=clearQuote
+for(const button of modal.querySelectorAll('[data-clip]')){
+ button.onclick=async()=>{
+  const again=selectedClip===button
+  clearQuote()
+  if(again)return
+  selectedClip=button
+  button.lastElementChild.textContent=translate('stopQuote')
+  clip.src=source(Number(button.dataset.clip))
+  try{await clip.play()}catch(error){
+   if(selectedClip===button&&error.name!=='AbortError'){
+    clearQuote()
+    document.getElementById('sample-notice').textContent=translate('readQuote')
+   }
+  }
+ }
+}
+function showExample(full){
  endClip()
  silence()
- s.quote=i
- modal.showModal()
+ clearQuote()
+ s.quote=3
+ shortView.hidden=full
+ root.hidden=!full
+ modal.classList.toggle('full',full)
+ const wasOpen=modal.open
+ if(!wasOpen)modal.showModal()
+ if(full)render()
+ else app.replaceChildren()
+ if(wasOpen)document.getElementById(full?'back-question':'show-full').focus({preventScroll:true})
  modal.scrollTop=0
- if(play)startVoice(0,true)
- else render()
 }
-document.getElementById('start-sample').onclick=()=>showExample(0,true)
-document.getElementById('expand-sample').onclick=()=>showExample(3,false)
-modal.onclose=()=>{silence();app.replaceChildren()}
+for(const id of ['start-sample','try-again'])document.getElementById(id).onclick=()=>showExample(false)
+modalFinish.querySelector('.restart').onclick=()=>{
+ resetMeeting()
+ showExample(false)
+ document.getElementById('quick-resolve').focus()
+}
+document.getElementById('expand-sample').onclick=()=>showExample(true)
+document.getElementById('show-full').onclick=()=>showExample(true)
+document.getElementById('back-question').onclick=()=>showExample(false)
+modal.onclose=()=>{silence();clearQuote();app.replaceChildren()}
 modal.addEventListener('click',e=>{
  if(e.target!==modal)return
  const b=modal.getBoundingClientRect()
@@ -215,10 +260,10 @@ modal.addEventListener('click',e=>{
 function changeLang(){
  s.lang=['ko','en','ja'].indexOf(document.documentElement.lang)
  silence();endClip()
- if(modal.open)render()
+ clearQuote();if(modal.open&&!root.hidden)render()
 }
 document.addEventListener('localechange',changeLang)
-window.addEventListener('pagehide',()=>{silence();endClip()})
+window.addEventListener('pagehide',()=>{silence();endClip();clearQuote()})
 new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&snippet.classList.contains('on'))endClip()}).observe(snippet)
 changeLang()
 })()

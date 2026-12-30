@@ -4,27 +4,50 @@ const menu = one('#menu');
 const toggle = one('#toggle');
 
 const release = one('#release');
-for (const store of all('.actions a[href="#download"]')) {
-  store.setAttribute('aria-haspopup', 'dialog');
-  store.onclick = event => {
-    event.preventDefault();
-    const device = store.id.replace('-store', '');
-    one('#release-title').textContent = translate(device + 'Release');
-    release.querySelector('a').href = './guide.html#' + device;
-    release.showModal();
-  };
+for (const button of all('[data-support]')) {
+  button.onclick = () => release.showModal();
 }
 
+const compactMenu = matchMedia('(max-width: 1300px)');
+const deviceMenu = one('.nav-devices');
 function setMenu(open) {
+  if (!open) deviceMenu.open = false;
   toggle.setAttribute('aria-expanded', open);
   menu.classList.toggle('open', open);
+  if (open) {
+    menu.scrollTop = 0;
+    menu.querySelector('a').focus({preventScroll:true});
+  }
 }
 toggle.onclick = () => setMenu(!menu.classList.contains('open'));
+compactMenu.addEventListener('change', () => setMenu(false));
 document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) setMenu(false);
+  if (event.target.closest('.nav-devices summary')) return;
+  deviceMenu.open = false;
+  if (!menu.classList.contains('open') || toggle.contains(event.target)) return;
+  const link = event.target.closest('#menu a');
+  setMenu(false);
+  if (link) {
+    const target = document.querySelector(link.hash);
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!deviceMenu.contains(event.target)) deviceMenu.open = false;
+  if (menu.classList.contains('open') && !menu.contains(event.target) && event.target !== toggle) setMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('open')) {
+  if (deviceMenu.open && event.key === 'Escape') {
+    event.preventDefault();
+    deviceMenu.open = false;
+    deviceMenu.querySelector('summary').focus();
+    return;
+  }
+  if (!menu.classList.contains('open')) return;
+  const edge = event.shiftKey ? menu.firstElementChild : menu.lastElementChild;
+  if (event.key === 'Escape' || (event.key === 'Tab' && event.target === edge)) {
+    event.preventDefault();
     setMenu(false);
     toggle.focus();
   }
@@ -33,7 +56,7 @@ const sections = all('main > section');
 const navObserver = new IntersectionObserver(() => {
   // Two sections can overlap the observation area when scrolling back up.
   const current = sections.find(section => section.getBoundingClientRect().bottom > innerHeight * .15);
-  const activeId = ['presence', 'on-device'].includes(current?.id) ? 'overview' : current?.id;
+  const activeId = current?.id === 'presence' ? 'overview' : current?.id;
   for (const link of all('#menu a')) {
     if (activeId && link.hash === '#' + activeId) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
@@ -90,7 +113,7 @@ function updateExamples() {
 }
 updateExamples();
 
-for (const group of all('.word-map, .queries, .phone .switch, .study-mac .switch')) {
+for (const group of all('.word-map, .queries, .phone .switch, .study-mac .switch, .speaker-viewer .switch')) {
   const buttons = group.querySelectorAll('button');
   for (const button of buttons) {
     button.onclick = () => {
@@ -103,18 +126,71 @@ for (const group of all('.word-map, .queries, .phone .switch, .study-mac .switch
   }
 }
 
+one('[data-i18n="reviewSearch"]').closest('a').addEventListener('click', () => {
+  one('[aria-controls="match-study"]').click();
+});
+
 const followUp = one('.follow-example');
 const answer = one('#connect-answer');
 const answerState = one('#answer-state');
+// All meeting views use the same page-local decision and task state.
+const taskInputs = all('#tasks input');
+// The quick, full and inline meeting demos share one result.
+const finish = one('#demo-finish');
+const meeting = one('#meeting-preview');
+const modalFinish = finish.cloneNode(true);
+modalFinish.id = 'modal-finish';
+meeting.append(modalFinish);
+function updateFinish() {
+  const done = followUp.classList.contains('resolved') && taskInputs.every(input => input.checked);
+  const justCompleted = done && finish.hidden;
+  finish.hidden = modalFinish.hidden = !done;
+  one('#reset-sample').hidden = done;
+  if (!done) return;
+  for (const el of modalFinish.querySelectorAll('[data-i18n]')) el.textContent = translate(el.dataset.i18n);
+  if (justCompleted) {
+    const result = meeting.open ? modalFinish : finish;
+    const heading = result.querySelector('h3');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    result.scrollIntoView({block:'nearest'});
+  }
+}
+finish.querySelector('.restart').onclick = () => {
+  resetMeeting();
+  one('[data-show="script"]').focus();
+};
+modalFinish.querySelector('a').onclick = () => meeting.close();
+function setTask(index, checked) {
+  taskInputs[index].checked = checked;
+  one('#count').textContent = taskInputs.filter(input => input.checked).length + ' / 2';
+  updateFinish();
+}
+function setDecision(resolved) {
+  followUp.classList.toggle('resolved', resolved);
+  updateAnswer();
+}
+function resetMeeting() {
+  stop();
+  setDecision(false);
+  taskInputs.forEach((_,i) => setTask(i,false));
+  showPanel('script');
+  selectLine(-1);
+  updateVoices();
+}
 function updateAnswer() {
   const resolved = followUp.classList.contains('resolved');
+  updateFinish();
   answerState.textContent = translate(resolved ? 'resolved' : 'openState');
   answer.textContent = translate(resolved ? 'reopen' : 'resolve');
+  one('#quick-result').textContent = answerState.textContent;
+  one('#quick-resolve').textContent = answer.textContent;
+  one('#summary [data-i18n="unresolved"]').textContent = translate(resolved ? 'linkedLabel' : 'unresolved');
+  one('#summary [data-i18n="liveQuestion"]').textContent = translate(resolved ? 'resolved' : 'liveQuestion');
 }
-answer.onclick = () => {
-  followUp.classList.toggle('resolved');
-  updateAnswer();
-};
+answer.onclick = one('#quick-resolve').onclick = () => setDecision(!followUp.classList.contains('resolved'));
+one('#reset-sample').onclick = resetMeeting;
+updateAnswer();
 
 // Example transcript and optional on-device speech
 const listen = one('#listen');
@@ -206,9 +282,7 @@ all('[data-source]').forEach(button => button.onclick = () => {
   selectLine(index);
   lines[index].focus({preventScroll:true});
 });
-all('#tasks input').forEach(input => input.onchange = () => {
-  one('#count').textContent = all('#tasks input:checked').length + ' / 2';
-});
+taskInputs.forEach((input,i) => input.onchange = () => setTask(i,input.checked));
 window.addEventListener('pagehide',stop);
 new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting && playing) stop();
@@ -278,8 +352,22 @@ function requestTour() {
   if (pinned && !frame) frame = requestAnimationFrame(renderTour);
 }
 
+// Small screens move by chapter instead of requiring five screenfuls of scrolling.
+let compact = false;
+let chapter = 0;
+function selectChapter(index) {
+  chapter = (index + scenes.length) % scenes.length;
+  scenes.forEach((scene,i) => {
+    scene.inert = i !== chapter;
+    steps[i].setAttribute('aria-pressed', i === chapter);
+  });
+  one('#scene-number').textContent = (chapter + 1) + ' / ' + scenes.length;
+  tour.style.setProperty('--active-tone', 'rgb(' + scenes[chapter].style.getPropertyValue('--tone') + ')');
+}
 function fitTour() {
-  pinned = motion.matches && innerHeight >= 610;
+  compact = motion.matches && innerWidth <= 900;
+  features.classList.toggle('compact',compact);
+  pinned = motion.matches && !compact && innerHeight >= 610;
   features.classList.toggle('pinned', pinned);
   // The decorative glow overflows the scene, so measure just its content.
   if (pinned && stage.offsetHeight + one('.tour-foot').offsetHeight +
@@ -290,23 +378,39 @@ function fitTour() {
   active = -1;
   lastProgress = undefined;
   if (pinned) renderTour();
+  else if (compact) selectChapter(chapter);
   else scenes.forEach((scene,i) => {
     scene.inert = false;
     screens[i]?.style.removeProperty('--detail');
   });
 }
 function goToScene(i, behavior) {
+  if (compact) {
+    selectChapter(i);
+    if (behavior === 'instant' || features.getBoundingClientRect().top < -42)
+      features.scrollIntoView({behavior:'instant'});
+    return;
+  }
   if (!pinned) return scenes[i].scrollIntoView({block:'center',behavior});
   const {start,distance} = measureTour();
   window.scrollBy({top:start + distance * i / travel,behavior});
 }
 steps.forEach((step,i) => step.onclick = () => goToScene(i,'smooth'));
+one('#previous-scene').onclick = () => goToScene(chapter - 1);
+one('#next-scene').onclick = () => goToScene(chapter + 1);
 function openLinkedScene() {
+  if (location.hash === '#download') one('#download').open = true;
+  if (location.hash === '#features' && compact) selectChapter(0);
   const index = scenes.findIndex(scene => scene.id && '#' + scene.id === location.hash);
   if (index >= 0) goToScene(index,'instant');
 }
 window.addEventListener('load',openLinkedScene);
 window.addEventListener('hashchange',openLinkedScene);
+// A repeated anchor does not fire hashchange after moving to a different chapter.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) openLinkedScene();
+});
 window.addEventListener('scroll',requestTour,{passive:true});
 window.addEventListener('resize',fitTour);
 window.addEventListener('pageshow',fitTour);
@@ -331,6 +435,10 @@ function openZoom(screen, title) {
     for (const choice of teamChoices) choice.setAttribute('aria-pressed', choice === screen);
     teamViews.querySelector('p').textContent = image.alt;
   }
+  const original = one('#zoom-original');
+  original.hidden = !image.dataset.original || language.value === 'ko';
+  if (!original.hidden) original.href = image.dataset.original;
+  else original.removeAttribute('href');
   zoomImage.src = image.src;
   zoomImage.alt = image.alt;
   zoomButton.style.setProperty('--ratio', image.getAttribute('width') / image.getAttribute('height'));
@@ -338,7 +446,19 @@ function openZoom(screen, title) {
   zoomButton.setAttribute('aria-label',translate('zoomIn'));
   one('.zoom-bar strong').textContent = 'KookaburraMe · ' + title;
   if (!zoom.open) zoom.showModal();
-  zoomBody.scrollTo(0,0);
+  // Open at reading size on phones, centered on the relevant part of the capture.
+  if (matchMedia('(max-width: 600px)').matches) {
+    zoomButton.setAttribute('aria-pressed','true');
+    zoomButton.setAttribute('aria-label',translate('zoomOut'));
+    const row = image.closest('#speaker-list')?.dataset.row;
+    const x = row != null ? (language.value === 'ko' ? .47 : .6) : .50;
+    const y = row != null ? (language.value === 'ko' ? .17 + .03*row : .30 + .06*row) : .38;
+    zoomBody.scrollTo(zoomButton.clientWidth*x - zoomBody.clientWidth/2,zoomButton.clientHeight*y - zoomBody.clientHeight/2);
+  } else zoomBody.scrollTo(0,0);
+}
+one('#summary-screen').onclick = () => openZoom(one('#summary-screen'),translate('proofLabel'));
+for (const screen of all('.speaker-viewer .screen')) {
+  screen.onclick = () => openZoom(screen, one('.speaker-viewer [aria-pressed=true]').textContent);
 }
 screens.forEach((screen,i) => {
   if (screen) screen.onclick = () => openZoom(screen, steps[i].textContent);

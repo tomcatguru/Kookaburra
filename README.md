@@ -14,17 +14,18 @@ GitHub Pages에서 `main` 브랜치의 `/docs` 폴더를 배포합니다. HTML, 
 
 ## 수정과 확인
 
-- `docs/index.html`에서 제품 정보, 활용 예시, 데모 예문을 관리하고 `docs/style.css`에서 디자인을 수정합니다.
-- `docs/site.js`는 갤러리, 데모, 앱 화면 전환을 처리합니다. 데모는 가상 회의를 사용하며 기기에 선택한 언어의 음성이 없는 경우 자막으로 표시합니다.
+- `docs/index.html`에서 제품 정보, 활용 예시, 데모 예문을 관리하고 `docs/style.css`와 `docs/design.css`에서 디자인을 수정합니다.
+- `docs/site.js`는 갤러리, 데모, 앱 화면 전환을 처리합니다. 회의 체험 창은 `docs/opening.js`, 화자별 합성 음성 예시는 `docs/speakers.js`에서 관리합니다.
 - 로컬 확인은 저장소에서 `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` 실행 후 [미리보기](http://127.0.0.1:8000/)를 엽니다.
 - 기기별 기능 설명은 `docs/guide.html`에서 관리합니다. 각 기기의 `section` 안에 고유한 `id`와 `h3` 제목이 있는 `article`을 추가하면 `docs/guide.js`가 목차와 검색에 반영합니다. 기존 링크를 유지하려면 제목을 바꿔도 `id`는 그대로 두세요.
-- 출시하면 `docs/index.html`의 `iphone-store`, `mac-store`, `watch-store`에서 각각 `href="#download"`를 실제 스토어 주소로 교체하고 해당 ‘출시 예정’ 표시와 다운로드 FAQ를 갱신하세요. 임시 주소인 버튼에만 안내 창이 열립니다.
+- 출시 전에는 지원 기기 창에서 기기별 가이드로 연결합니다. 앱 출시 시 스토어 링크를 추가하고 첫 화면, 지원 기기 창과 다운로드 FAQ의 안내를 함께 갱신하세요.
 - 공개 저장소에 앱의 비공개 코드나 실제 녹음 파일을 넣지 마세요.
 
 ## 언어별 문구 관리
 
 - 기본 언어는 한국어입니다. `docs/i18n.js`가 헤더에서 선택한 언어를 브라우저에 저장하고 두 페이지에 적용합니다.
 - 앱 화면은 `docs/assets/`에 한국어 원본을, `docs/assets/en/`과 `docs/assets/ja/`에 같은 이름의 번역본을 저장합니다. 예를 들어 `data-screenshot="transcript"`를 지정한 이미지는 언어별 `transcript.png`를 표시하며, 이미지를 감싼 원본 링크도 함께 바뀝니다.
+- 현지화된 캡처가 없는 화면은 `data-example`으로 해당 언어의 SVG 예시와 한국어 원본을 제공합니다. 새 캡처로 교체할 때는 예시 표시와 원본 링크도 함께 확인하세요.
 - 한국어 원문은 HTML에 두고, 제품 소개는 `docs/index.locales.js`, 기능 가이드는 `docs/guide.locales.js`에서 같은 키의 영어(`en`)와 일본어(`ja`)를 수정하세요. 자바스크립트에서만 사용하는 문구는 세 언어를 모두 번역 파일에서 관리합니다.
 - 새 문구는 `data-i18n="키"`로 연결합니다. 속성에는 `data-i18n-alt`, `data-i18n-aria-label` 등을 사용합니다. 본문 번역은 링크와 강조가 포함된 HTML이므로 신뢰할 수 있는 정적 문구만 넣고, 이벤트가 연결된 버튼이나 입력란은 번역 범위 밖에 두세요.
 

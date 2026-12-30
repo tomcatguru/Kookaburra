@@ -1,8 +1,23 @@
 // Keep the original Korean HTML usable without JavaScript.
 const language = document.querySelector('#language');
 const languageKey = 'kookaburraMe.language';
+const guidePage = document.body.classList.contains('manual-page');
+const assets = './assets/';
+// file: pages can have separate storage. Carry the language across pages.
+function connectPages() {
+  const other = guidePage ? './index.html' : './guide.html';
+  for (const a of document.querySelectorAll('a[href^="'+other+'"]')) {
+    a.setAttribute('href', other + '?lang=' + language.value + a.hash);
+  }
+}
+
 const localized = [];
 const screenshots = document.querySelectorAll('img[data-screenshot]');
+
+// Preserve the supplied captures for Korean and the original-image links.
+// Other languages use labeled illustrations only where native captures are missing.
+const examples = document.querySelectorAll('img[data-example]');
+for (const image of examples) image.dataset.original = image.getAttribute('src');
 
 for (const attribute of ['', 'content', 'alt', 'aria-label', 'aria-roledescription', 'placeholder', 'data-title']) {
   const marker = attribute ? 'data-i18n-' + attribute : 'data-i18n';
@@ -22,7 +37,7 @@ function translate(key) {
 
 function applyLanguage(value) {
   language.value = ['ko', 'en', 'ja'].includes(value) ? value : 'ko';
-  if (document.documentElement.lang === language.value) return;
+  if (document.documentElement.lang === language.value) return connectPages();
   document.documentElement.lang = language.value;
   language.setAttribute('aria-label', {ko:'언어 선택', en:'Select language', ja:'言語を選択'}[language.value]);
   for (const {element, attribute, key} of localized) {
@@ -30,12 +45,19 @@ function applyLanguage(value) {
     // Only static, site-authored messages contain inline formatting and links.
     else element.innerHTML = translate(key);
   }
-  const folder = language.value === 'ko' ? './assets/' : './assets/' + language.value + '/';
+  const folder = assets + (language.value === 'ko' ? '' : language.value + '/');
   for (const image of screenshots) {
     image.src = folder + image.dataset.screenshot + '.png';
     const original = image.closest('a');
     if (original) original.href = image.src;
   }
+  const demoFolder = assets + language.value + '/';
+  for (const image of examples) {
+    image.src = language.value === 'ko' ? image.dataset.original : demoFolder + image.dataset.example + '.svg';
+    const link = image.closest('a');
+    if (link) link.href = image.src;
+  }
+  connectPages();
   document.dispatchEvent(new Event('localechange'));
 }
 
@@ -43,11 +65,14 @@ function restoreLanguage() {
   let saved = document.documentElement.lang;
   // When storage is disabled, the selector still works on the current page.
   try { saved = localStorage.getItem(languageKey); } catch {}
-  applyLanguage(saved);
+  applyLanguage(new URLSearchParams(location.search).get('lang') || saved);
 }
 
 language.onchange = () => {
   applyLanguage(language.value);
+  if (location.search) {
+    try { history.replaceState(null,'','?lang=' + language.value + location.hash); } catch {}
+  }
   try { localStorage.setItem(languageKey, language.value); } catch {}
 };
 restoreLanguage();
