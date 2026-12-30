@@ -33,8 +33,9 @@ const sections = all('main > section');
 const navObserver = new IntersectionObserver(() => {
   // Two sections can overlap the observation area when scrolling back up.
   const current = sections.find(section => section.getBoundingClientRect().bottom > innerHeight * .15);
+  const activeId = ['presence', 'on-device'].includes(current?.id) ? 'overview' : current?.id;
   for (const link of all('#menu a')) {
-    if (current && link.hash === '#' + (current.id === 'presence'?'overview':current.id)) link.setAttribute('aria-current','location');
+    if (activeId && link.hash === '#' + activeId) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }, {rootMargin:'-15% 0px -55% 0px'});
@@ -89,7 +90,7 @@ function updateExamples() {
 }
 updateExamples();
 
-for (const group of all('.word-map, .queries, .phone .switch')) {
+for (const group of all('.word-map, .queries, .phone .switch, .study-mac .switch')) {
   const buttons = group.querySelectorAll('button');
   for (const button of buttons) {
     button.onclick = () => {

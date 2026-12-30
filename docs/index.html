@@ -13,10 +13,10 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="./style.css?v=notes">
-  <script defer src="./index.locales.js?v=notes"></script>
+  <link rel="stylesheet" href="./style.css?v=air">
+  <script defer src="./index.locales.js?v=air"></script>
   <script defer src="./i18n.js"></script>
-  <script defer src="./site.js?v=noise"></script>
+  <script defer src="./site.js?v=tahoe"></script>
   <script defer src="./noise.js"></script>
   <link rel="stylesheet" href="./opening.css">
   <script defer src="./opening.js"></script>
@@ -122,6 +122,62 @@
       <div class="sample-top"><strong id="meeting-label" data-i18n="momentTry">예시 회의 체험하기</strong><form method="dialog"><button autofocus data-i18n-aria-label="close" aria-label="닫기">×</button></form></div>
       <div id="km-review"><div id="km-app"></div></div>
     </dialog>
+    <section class="local-ai" id="on-device" aria-labelledby="local-title study-title">
+      <div class="device-cards">
+        <article>
+          <div class="device-art">
+            <div class="silicon" aria-hidden="true">
+              <svg viewBox="0 0 800 190" fill="none">
+                <defs>
+                  <linearGradient id="pulse" x1="0" x2="1">
+                    <stop stop-color="#62c6ff" stop-opacity="0"/>
+                    <stop offset=".52" stop-color="#568bff"/>
+                    <stop offset="1" stop-color="#c3a6ff"/>
+                  </linearGradient>
+                  <g id="traces" stroke="url(#pulse)" stroke-width="1.4">
+                    <path d="M65 2H240L293 55H345"/>
+                    <path d="M40 32H238L277 71H345"/>
+                    <path d="M5 61H216L242 87H345"/>
+                    <path d="M5 129H216L242 103H345"/>
+                    <path d="M40 158H238L277 119H345"/>
+                    <path d="M65 188H240L293 135H345"/>
+                  </g>
+                </defs>
+                <g opacity=".4"><use href="#traces"/><use href="#traces" transform="translate(800) scale(-1 1)"/></g>
+                <g class="signals"><use href="#traces"/><use href="#traces" transform="translate(800) scale(-1 1)"/></g>
+              </svg>
+              <div class="processor"><svg viewBox="0 0 24 24"><use href="#wave"/></svg></div>
+            </div>
+          </div>
+          <h2 data-i18n="localTitle" id="local-title">토큰 걱정 없이,<br><span class="gradient">나의 기기 내에서, 안전하게</span></h2>
+          <p data-i18n="localInfo">긴 회의를 전사하고 요약을 다시 만들어도 <strong>토큰 사용량에 따른 추가 요금은 없어요.</strong> 모델을 한&nbsp;번 설치하면 녹음을 외부 서버에 보내지 않고 내 Mac에서 오프라인으로 처리할 수 있어요.</p>
+          <a class="guide-link" href="./guide.html#models"><span data-i18n="startMac">Mac에서 시작하기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <div class="device-art">
+            <div class="study-mac">
+              <div class="study-display">
+                <div class="switch" role="group" aria-label="강의 예시 보기 방식" data-i18n-aria-label="studyView">
+                  <button data-i18n="transcript" aria-pressed="false" aria-controls="study-transcript">전사문</button>
+                  <button data-i18n="aiSummary" aria-pressed="true" aria-controls="study-summary">AI 요약</button>
+                </div>
+                <div class="study-result" aria-live="polite">
+                  <div id="study-transcript" hidden data-i18n="studyQuote">“같은 단어를 오늘 세 번 보는 것보다 오늘, 내일, 모레 한 번씩 보는 게 기억에 더 오래 남아요.”</div>
+                  <div id="study-summary"><strong data-i18n="studyConcept">간격 효과</strong><span data-i18n="reviewTip">같은 단어를 사흘 동안 하루 한 번씩 복습하기</span></div>
+                </div>
+                <svg class="study-wave" viewBox="0 0 240 24" aria-hidden="true">
+                  <path d="M2 11v2m5-4v6m5-9v12m5-14v16m5-12v8m5-14v20m5-17v14m5-9v4m5-6v8m5-5v2m5-2v2m5-4v6m5-8v10m5-8v6m5-10v14m5-17v20m5-16v12m5-10v8m5-11v14m5-11v8m5-6v4m5-3v2m5-4v6m5-5v4m5-5v6m5-10v14m5-12v10m5-16v22m5-18v14m5-11v8m5-6v4m5-5v6m5-4v2m5-3v4m5-6v8m5-11v14m5-11v8m5-14v20m5-16v12m5-10v8m5-10v12m5-10v8m5-7v6m5-4v2m5-3v4m5-5v6m5-4v2m5-2v2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <h2 data-i18n="studyTitle" id="study-title">오래된 <span class="study-model">MacBook Air라도?</span><br><span>걱정 마세요.</span></h2>
+          <p data-i18n="studyInfo"><strong>Mac에 최적화된 온디바이스 AI니까요.</strong><br>시험 전엔 강의 요약으로 핵심을 짚고,<br>헷갈리는 부분만 골라 다시 들어 보세요.</p>
+          <p class="study-spec"><strong data-i18n="studyHardware">Apple M1 이상 · 메모리 8GB 이상 지원</strong><span data-i18n="studyOS">macOS Tahoe 26.7.3 이상</span></p>
+          <a class="guide-link" href="#uses"><span data-i18n="studyLink">강의 요약 예시 보기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
     <section class="mobile-workflow" id="iphone" aria-labelledby="phone-title">
       <div class="wrap">
         <div>
@@ -368,7 +424,7 @@
               <h2 data-i18n="recordTitle">그 그래프, 어떻게<br>설명했더라?</h2>
               <p data-i18n="recordInfo">Zoom 회의 중 눈에 띈 그래프는 캡처하고, 떠오른 질문은 Markdown 노트로 적어 두세요. 실시간 자막 옆 ‘기록’에 시간순으로 모여요. 회의가 끝나면 노트나 캡처에서 그때의 설명을 다시 들을 수 있어요.</p>
               <a href="./guide.html#moments"><span data-i18n="notesGuide">노트와 화면 캡처 사용법</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <small data-i18n="captionNote">실시간 자막은 macOS 26 이상에서 기기에 설치된 음성 인식 언어로 제공됩니다.</small>
+              <small data-i18n="captionNote">실시간 자막은 macOS Tahoe 26.7.3 이상에서 기기에 설치된 음성 인식 언어로 제공됩니다.</small>
             </div>
             <button data-i18n-aria-label="openLive" class="screen notes-screen" aria-label="Mac 녹음 화면 원본 크게 보기" aria-haspopup="dialog">
               <img data-detail="1" loading="lazy" data-i18n-alt="liveAlt" src="./assets/recording-notes.png" width="2135" height="1682" alt="실시간 자막 옆에 이미지 아이콘이 표시되고 오른쪽 기록 패널에 시각별 노트와 그래프 캡처가 모인 Mac 녹음 화면">
@@ -472,35 +528,6 @@
       </div>
       <div class="zoom-body"><button data-i18n-aria-label="zoomIn" aria-label="화면 확대" aria-pressed="false"><img alt=""></button></div>
     </dialog>
-    <section class="local-ai" id="on-device" aria-labelledby="local-title">
-      <div class="silicon" aria-hidden="true">
-        <svg viewBox="0 0 800 190" fill="none">
-          <defs>
-            <linearGradient id="pulse" x1="0" x2="1">
-              <stop stop-color="#62c6ff" stop-opacity="0"/>
-              <stop offset=".52" stop-color="#568bff"/>
-              <stop offset="1" stop-color="#c3a6ff"/>
-            </linearGradient>
-            <g id="traces" stroke="url(#pulse)" stroke-width="1.4">
-              <path d="M65 2H240L293 55H345"/>
-              <path d="M40 32H238L277 71H345"/>
-              <path d="M5 61H216L242 87H345"/>
-              <path d="M5 129H216L242 103H345"/>
-              <path d="M40 158H238L277 119H345"/>
-              <path d="M65 188H240L293 135H345"/>
-            </g>
-          </defs>
-          <g opacity=".4"><use href="#traces"/><use href="#traces" transform="translate(800) scale(-1 1)"/></g>
-          <g class="signals"><use href="#traces"/><use href="#traces" transform="translate(800) scale(-1 1)"/></g>
-        </svg>
-        <div class="processor"><svg viewBox="0 0 24 24"><use href="#wave"/></svg></div>
-      </div>
-      <div class="wrap">
-        <h2 data-i18n="localTitle" id="local-title">토큰 걱정 없이,<br><span class="gradient">나의 기기 내에서.</span></h2>
-        <p data-i18n="localInfo">긴 회의를 전사하고 요약을 다시 만들어도 <strong>토큰 사용량에 따른 추가 요금은 없어요.</strong> 모델을 한 번 설치하면 녹음을 외부 서버에 보내지 않고 내 Mac에서 오프라인으로 처리할 수 있어요.</p>
-        <a class="guide-link" href="./guide.html#models"><span data-i18n="startMac">Mac에서 시작하기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </section>
     <section class="highlights block" id="highlights" aria-labelledby="features-title">
       <div class="wrap">
         <div class="row">
@@ -713,7 +740,7 @@
     </section>
     <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
       <h2 data-i18n="faqTitle" id="faq-title">자주 묻는 질문.</h2>
-      <details><summary data-i18n="devicesQuestion">어떤 기기에서 사용할 수 있나요?</summary><p data-i18n="devicesAnswer">현재 개발 버전은 Apple Silicon이 탑재된 macOS 15 이상 Mac을 대상으로 합니다. iPhone용 녹음 앱 KookRecorder는 iOS 27 이상에서 Mac과 연결해 사용합니다. 전사와 요약은 Mac에서 처리합니다. iPad도 지원할 예정이며 Apple Watch 앱도 출시할 예정입니다.</p></details>
+      <details><summary data-i18n="devicesQuestion">어떤 기기에서 사용할 수 있나요?</summary><p data-i18n="devicesAnswer">현재 개발 버전은 Apple M1 이상의 칩과 8GB 이상의 메모리를 갖춘 Mac에서 사용할 수 있습니다. macOS Tahoe 26.7.3 이상이 필요합니다. iPhone용 녹음 앱 KookRecorder는 iOS 27 이상에서 Mac과 연결해 사용합니다. 전사와 요약은 Mac에서 처리합니다. iPad도 지원할 예정이며 Apple Watch 앱도 출시할 예정입니다.</p></details>
       <details><summary data-i18n="wQuestion">iPhone을 두고 나가도 Apple Watch로 녹음할 수 있나요?</summary><p data-i18n="wAnswer">출시 예정인 Apple Watch 앱에서는 iPhone이 근처에 없어도 녹음하고 다시 들을 수 있어요. 다시 연결되면 iPhone으로 자동 전송하고, 전송이 끝난 뒤에도 워치에 녹음 원본을 보관해요. <a href="./guide.html#watch">Apple Watch 가이드</a></p></details>
       <details><summary data-i18n="macQuestion">Mac만 있어도 녹음할 수 있나요?</summary><p data-i18n="macAnswer">네. 마이크와 Mac에서 재생되는 소리를 따로 또는 함께 녹음할 수 있습니다. 화상 회의에서는 두 입력을 함께 선택해 내 목소리와 상대의 목소리를 모두 담으세요. 처음에는 macOS에서 해당 녹음 권한을 허용해야 합니다.</p></details>
       <details><summary data-i18n="pairQuestion">iPhone 연결과 제어 센터 설정은 어떻게 하나요?</summary>
@@ -742,6 +769,7 @@
       </div>
       <div class="footer-links"><a data-i18n="macGuide" href="./guide.html#mac">Mac 사용법</a><a data-i18n="top" href="#overview">맨 위로 ↑</a></div>
     </div>
+    <p class="wrap apple-credit" data-i18n="appleCredit">Apple, Apple Watch, iPad, iPhone, Mac, MacBook Air 및 macOS는 Apple Inc.의 상표입니다. App Store 및 Mac App Store는 Apple Inc.의 서비스표입니다.</p>
   </footer>
 </body>
 </html>
