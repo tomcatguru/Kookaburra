@@ -6,7 +6,7 @@ const assets = './assets/';
 function connectPages() {
   for (const a of document.querySelectorAll('a[href^="./"]')) {
     const path = a.getAttribute('href').split(/[?#]/)[0];
-    if (!['./index.html', './guide.html', './privacy.html'].includes(path)) continue;
+    if (!['./index.html', './guide.html', './roadmap.html', './privacy.html'].includes(path)) continue;
     const params = new URLSearchParams(a.search);
     params.set('lang', language.value);
     a.setAttribute('href', path + '?' + params + a.hash);

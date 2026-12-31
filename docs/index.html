@@ -14,16 +14,16 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./style.css?v=privacy2">
-  <script defer src="./index.locales.js?v=privacy2"></script>
-  <script defer src="./i18n.js?v=privacy2"></script>
-  <script defer src="./site.js?v=meeting2"></script>
+  <script defer src="./index.locales.js?v=roadmap1"></script>
+  <script defer src="./i18n.js?v=roadmap1"></script>
+  <script defer src="./site.js?v=roadmap1"></script>
   <script defer src="./speakers.js?v=meeting2"></script>
   <script defer src="./noise.js?v=meeting2"></script>
   <link rel="stylesheet" href="./opening.css?v=meeting2">
   <script defer src="./opening.js?v=meeting2"></script>
   <link rel="stylesheet" href="./watch.css?v=meeting2">
   <script defer src="./watch.js?v=meeting2"></script>
-  <link rel="stylesheet" href="./design.css?v=meeting2">
+  <link rel="stylesheet" href="./design.css?v=roadmap1">
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -57,6 +57,7 @@
         </details>
         <a data-i18n="features" href="#highlights">주요 기능</a>
         <a data-i18n="faq" href="#faq">자주 묻는 질문</a>
+        <a data-i18n="roadmapNav" href="./roadmap.html">로드맵</a>
       </div>
       <a data-i18n="guide" class="pill" href="./guide.html">기능 가이드</a>
       <label class="language" hidden>
@@ -82,7 +83,10 @@
           <button id="start-sample" aria-haspopup="dialog"><span data-i18n="momentTry">예시 회의 체험하기</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <a href="#lecture"><span data-i18n="lectureLink">강의 예시 보기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <a class="status-link" href="#availability" data-i18n="launchLine">앱 출시 예정 · Apple Watch 앱도 준비 중이에요.</a>
+        <div class="launch-links">
+          <a class="status-link" href="#availability" data-i18n="launchLine">앱 출시 준비 중이에요.</a>
+          <a class="status-link" href="./roadmap.html"><span data-i18n="roadmapLink">개발 로드맵 보기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
     </section>
     <section id="presence" aria-labelledby="presence-title">
@@ -823,6 +827,32 @@
         </div>
       </div>
     </section>
+    <section id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="roadmapIntro">쿠카부라미의 다음 이야기</p>
+        <h2 id="roadmap-title" data-i18n="roadmapHeadline">목소리에서 손글씨로,<br>손글씨에서 사진으로.</h2>
+        <p class="roadmap-lead" data-i18n="roadmapLead">기억하고 싶은 순간을 더 다양한 방법으로 남길 수 있도록 준비하고 있어요.</p>
+        <div class="roadmap-scenes">
+          <a href="./roadmap.html#ipad">
+            <span class="scene-photo"><img src="./assets/roadmap-math.jpg" width="1448" height="1086" loading="lazy" alt=""></span>
+            <h3><span data-i18n="roadmapNotes">iPad와 Apple Pencil</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p data-i18n="roadmapNotesText">필기한 곳을 누르면 그때의 설명이 다시 들려요.</p>
+          </a>
+          <a href="./roadmap.html#future">
+            <span class="scene-photo"><img src="./assets/roadmap-menu.jpg" width="1448" height="1086" loading="lazy" alt=""></span>
+            <h3><span data-i18n="roadmapVisual">비쥬얼 쿠카부라미</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p data-i18n="roadmapVisualText">기억해야 하는 것들을 사진으로 남기세요. 나머진 쿠카부라미가 정리해드릴게요.</p>
+          </a>
+          <a href="./roadmap.html#cloud">
+            <span class="scene-photo scene-watch"><img src="./assets/roadmap-scenes.jpg" width="2172" height="724" loading="lazy" alt=""></span>
+            <h3><span data-i18n="roadmapCloud">Apple Watch와 클라우드</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+            <p data-i18n="roadmapCloudText">손목에서 녹음한 아이디어를 Mac 없이 iPhone에서 글로 읽어요.</p>
+          </a>
+        </div>
+        <a class="guide-link" href="./roadmap.html"><span data-i18n="roadmapFull">개발 로드맵 전체 보기</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="roadmap-caption" data-i18n="roadmapCaption">세 사진은 향후 기능의 사용 장면을 보여 주기 위해 생성한 시안입니다.</p>
+      </div>
+    </section>
     <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
       <h2 data-i18n="faqTitle" id="faq-title">자주 묻는 질문.</h2>
       <details id="download"><summary data-i18n="downloadQuestion">앱은 어디에서 다운로드하나요?</summary><p data-i18n="downloadAnswer">iPhone, iPad, Mac, Apple Watch용 앱을 App Store에 출시할 예정이에요. 아직 다운로드할 수 없습니다. 지금은 <a href="./guide.html">기기별 기능 가이드</a>를 읽거나 <a href="#demo">샘플 회의 데모</a>에서 화자별 텍스트와 AI 요약, 할 일을 체험해 보세요.</p></details>
@@ -887,6 +917,7 @@
       <div class="footer-links">
         <a data-i18n="privacyPolicy" href="./privacy.html">개인정보 처리방침</a>
         <a data-i18n="macGuide" href="./guide.html#mac">Mac 앱 사용법</a>
+        <a data-i18n="roadmapFooter" href="./roadmap.html">개발 로드맵</a>
         <a data-i18n="top" href="#overview">맨 위로 ↑</a>
       </div>
     </div>

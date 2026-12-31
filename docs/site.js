@@ -27,7 +27,7 @@ document.addEventListener('click', event => {
   if (!menu.classList.contains('open') || toggle.contains(event.target)) return;
   const link = event.target.closest('#menu a');
   setMenu(false);
-  if (link) {
+  if (link?.getAttribute('href').startsWith('#')) {
     const target = document.querySelector(link.hash);
     target.tabIndex = -1;
     target.focus({preventScroll:true});

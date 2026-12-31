@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">쿠카부라미 개발 로드맵</title>
+  <meta name="description" data-i18n-content="description" content="쿠카부라미가 준비하는 iPad 필기와 녹음 연결, 사진 정리, 클라우드 전사와 요약, 기기별 AI 성능 개선 계획을 확인하세요.">
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./design.css?v=roadmap1">
+  <link rel="stylesheet" href="./roadmap.css?v=roadmap1">
+  <script defer src="./roadmap.locales.js?v=roadmap1"></script>
+  <script defer src="./i18n.js?v=roadmap1"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" data-i18n-aria-label="nav" aria-label="제품 메뉴">
+      <a class="brand" href="./index.html"><img src="./assets/icon.png" alt="" width="32" height="32">KookaburraMe</a>
+      <label class="language" hidden>
+        <select id="language" aria-label="언어 선택">
+          <option value="ko" lang="ko">한국어</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="roadmap-intro">
+      <h1 data-i18n="heading">쿠카부라미 개발 로드맵</h1>
+      <p class="summary-line" data-i18n="promise">수업에서 적은 공식, 사진으로 남긴 메뉴, 산책 중 떠오른 생각까지. <span>필기와 사진, 녹음을 나중에 쉽게 찾아볼 수 있도록 준비하고 있어요.</span></p>
+      <nav class="topic-links" data-i18n-aria-label="jump" aria-label="개발 계획 바로가기">
+        <a href="#ipad" data-i18n="ipadLink">iPad 필기</a>
+        <a href="#future" data-i18n="futureLink">사진 정리</a>
+        <a href="#cloud" data-i18n="cloudLink">클라우드</a>
+        <a href="#ongoing" data-i18n="ongoingLink">AI 성능</a>
+      </nav>
+    </div>
+    <section class="milestone" id="ipad" aria-labelledby="ipad-heading">
+      <h2 id="ipad-heading" data-i18n="feature1">Mac 없이 iPad 한 대로 녹음부터 요약까지</h2>
+      <div class="scene-photo">
+        <img src="./assets/roadmap-math.jpg" width="1448" height="1086" fetchpriority="high" data-i18n-alt="mathAlt" alt="iPad에 그린 포물선 옆에 Apple Pencil로 y = x²를 적는 모습">
+      </div>
+      <div class="copy">
+        <p data-i18n="detail1">iPad 한 대로 강의를 녹음하고 복습할 수 있는 베타 버전을 준비할 계획이에요. AI 모델을 미리 설치하면 인터넷 없이도 화자를 구분하고 강의를 글로 옮겨 요약할 수 있어요.</p>
+        <h3 data-i18n="feature2">Apple Pencil 필기에서 다시 듣기</h3>
+        <p data-i18n="detail2">필기한 시점과 녹음을 연결할 계획이에요. 수업 중에 그린 포물선을 누르면 선생님이 그 공식을 설명하던 순간부터 다시 들을 수 있어요.</p>
+      </div>
+    </section>
+    <section class="milestone reverse" id="future" aria-labelledby="visual-heading">
+      <h2 id="visual-heading" data-i18n="visualTitle">비쥬얼 쿠카부라미</h2>
+      <div class="scene-photo">
+        <img src="./assets/roadmap-menu.jpg" width="1448" height="1086" loading="lazy" data-i18n-alt="menuAlt" alt="피자와 파스타 이름, 가격이 적힌 식당 메뉴판을 iPhone으로 찍는 모습">
+      </div>
+      <div class="copy">
+        <p data-i18n="visualText">기억해야 하는 것들을 사진으로 남기세요. 나머진 쿠카부라미가 정리해드릴게요.</p>
+        <p data-i18n="menuStory">“그 식당에서 다음에 먹어 보려던 파스타가 뭐였지?” 찍어 둔 메뉴판에서 음식 이름과 가격을 쉽게 다시 찾을 수 있게 하는 게 목표예요.</p>
+      </div>
+    </section>
+    <section class="milestone" id="cloud" aria-labelledby="watch-heading">
+      <h2 id="watch-heading" data-i18n="feature4">Apple Watch로 녹음하고 iPhone에서 읽기</h2>
+      <div class="scene-photo scene-watch">
+        <img src="./assets/roadmap-scenes.jpg" width="2172" height="724" loading="lazy" data-i18n-alt="watchAlt" alt="강변을 걷는 동안 손목의 Apple Watch에 표시된 녹음 파형">
+      </div>
+      <div class="copy">
+        <p data-i18n="detail4">산책 중 떠오른 아이디어를 Apple Watch로 녹음하면 iPhone과 다시 연결될 때 녹음이 전송돼요. 그중 클라우드 처리를 선택한 녹음은 Mac 없이 iPhone에서 전사와 요약을 확인할 수 있도록 할 계획이에요.</p>
+        <h3 data-i18n="feature3">iPhone용 클라우드 베타</h3>
+        <p data-i18n="detail3">Mac 없이 iPhone에서 회의 녹음을 클라우드로 보내 전사와 요약을 받아 보는 기능을 시험할 예정이에요. 기기 간 동기화와 클라우드 AI 처리는 따로 선택할 수 있게 할 계획이에요.</p>
+      </div>
+    </section>
+    <section class="milestone reverse" id="ongoing" aria-labelledby="ai-heading">
+      <h2 id="ai-heading" data-i18n="feature0">기기에 맞게 AI 성능과 품질 개선</h2>
+      <figure>
+        <a href="./assets/transcript.png"><img src="./assets/transcript.png" width="2100" height="1540" loading="lazy" data-screenshot="transcript" data-i18n-alt="alt" alt="신제품 출시 회의를 화자와 시각별로 보여 주는 녹음 보관함 크게 보기"></a>
+        <figcaption data-i18n="caption">Mac용 쿠카부라미 개발 화면 · 화자별 텍스트</figcaption>
+      </figure>
+      <div class="copy">
+        <p data-i18n="detail0">M1부터 M6까지 기기별로 처리 시간과 메모리 사용량, 발열을 비교할 계획이에요. 긴 녹음도 안정적으로 처리하고, 전사에서 사람 이름을 잘못 적거나 요약에서 날짜를 빠뜨리는 일을 줄이는 게 목표예요.</p>
+        <div class="links">
+          <a class="primary" href="./index.html#demo" data-i18n="demo">예시 회의 체험하기</a>
+          <a href="./guide.html#review" data-i18n="guide">Mac 가이드 보기</a>
+        </div>
+      </div>
+    </section>
+    <p class="plan-note"><strong data-i18n="state">현재 Mac 비공개 베타를 준비하고 있어요.</strong> <span data-i18n="timing">세 사진은 향후 기능의 사용 장면을 보여 주기 위해 생성한 시안입니다. 기능과 지원 기기는 실기기 테스트와 베타 의견에 따라 달라질 수 있어요.</span></p>
+    <section class="feedback">
+      <h2 data-i18n="feedback">어떤 기능을 먼저 써 보고 싶으세요?</h2>
+      <p data-i18n="feedbackText">사용하는 기기와 회의나 수업에서 해 보고 싶은 일을 알려 주세요. 녹음 파일이나 실명은 보내지 않으셔도 돼요.</p>
+      <a href="mailto:tomcatguru@gmail.com?subject=KookaburraMe%20Roadmap" data-i18n="email">이메일로 의견 보내기</a>
+    </section>
+    <a href="./index.html#roadmap" class="back-home" data-i18n="backHome">← 메인에서 다음 이야기 보기</a>
+  </main>
+</body>
+</html>
