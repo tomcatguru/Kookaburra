@@ -1,4 +1,5 @@
 const translations = {
+  privacyPolicy: {en: "Privacy Policy", ja: "プライバシーポリシー"},
   wTitle:{en:'Leave your iPhone at home.<br><span class="gradient">Record on your wrist.</span>',ja:'iPhoneは家に。<br><span class="gradient">録音は手首で。</span>'},
   wScenes:{en:'Preview each feature',ja:'機能別プレビュー'},
   wRecord:{en:'<strong>Catch an idea with a tap</strong>Out for a walk? Tap the red button to start. When you stop, the recording saves to your watch first.',ja:'<strong>ひらめいたら、ワンタップ</strong>散歩中に思いついたことを、赤いボタンで録音。終了すると、まずウォッチに保存します。'},

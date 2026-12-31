@@ -1,4 +1,5 @@
 const translations = {
+  privacyPolicy: {en: "Privacy Policy", ja: "プライバシーポリシー"},
   title: {"en": "Device guide — KookaburraMe", "ja": "デバイス別ガイド — KookaburraMe"},
   description: {"en": "Pair iPhone and Mac, then learn to record, transcribe, summarize, search, and manage tasks. Preview plans for recording and automatic transfers on Apple Watch.", "ja": "iPhoneとMacの接続から、録音、文字起こし、要約、検索、タスク管理までを解説。Apple Watchでの録音と自動転送の予定も紹介します。"},
   navigation: {"en": "Product navigation", "ja": "製品メニュー"},

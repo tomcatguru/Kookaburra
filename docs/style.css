@@ -284,7 +284,9 @@ footer .row {flex-wrap:wrap;gap:20px;line-height:1.6}
 footer p+p {margin-top:6px}
 .apple-credit {margin-top:16px;font-size:.8125rem;line-height:1.6;word-break:normal}
 footer p a {margin-left:6px;color:#c6baff;text-decoration:underline;text-underline-offset:3px}
-.footer-links {display:flex;gap:24px}
+.footer-links {display:flex;flex-wrap:wrap;gap:0 24px}
+.footer-links a {display:flex;align-items:center;min-height:44px}
+.footer-links a:hover {text-decoration:underline;text-underline-offset:4px}
 @keyframes illuminate {from {filter:brightness(.45);opacity:.6} to {filter:brightness(1);opacity:1}}
 @keyframes appear {from {opacity:.2} to {opacity:1}}
 @media(min-aspect-ratio:153/100),(min-width:2000px) {
@@ -826,4 +828,9 @@ html:has(#zoom[open]) {overflow:hidden}
   :root:not(:lang(ko)) .actions small {font-size:10px}
   :root:not(:lang(ko)) .dots button {font-size:12px}
   :root:not(:lang(ko)) .highlights h2 {font-size:clamp(20px,5.4vw,28px)}
+}
+
+@media(max-width:540px){
+  .footer-links {justify-content:flex-start;gap:0 16px}
+  .footer-links [data-i18n="privacyPolicy"] {flex-basis:100%}
 }

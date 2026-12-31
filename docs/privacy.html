@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">개인정보 처리방침 초안 — KookaburraMe</title>
+  <meta data-i18n-content="description" name="description" content="Mac용 KookaburraMe에서 녹음과 전사를 처리하는 방법, 외부 서비스 연동, 자료 삭제 방법과 개인정보 문의처를 확인하세요.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./style.css?v=privacy2">
+  <link rel="stylesheet" href="./design.css?v=meeting2">
+  <link rel="stylesheet" href="./privacy.css?v=privacy2">
+  <script defer src="./privacy.locales.js?v=privacy2"></script>
+  <script defer src="./i18n.js?v=privacy2"></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" data-i18n-aria-label="navigation" aria-label="제품 메뉴">
+      <a class="brand" href="./index.html"><img src="./assets/icon.png" alt="" width="32" height="32">KookaburraMe</a>
+      <a class="pill" href="./guide.html#mac" data-i18n="macGuide">Mac 앱 사용법</a>
+      <label class="language" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+        <select id="language" aria-label="언어 선택">
+          <option value="ko" lang="ko">한국어</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="policy-intro">
+      <p class="status" data-i18n="status">Mac용 KookaburraMe · 검토 초안 · 시행일 미정</p>
+      <h1 data-i18n="heading">개인정보 처리방침</h1>
+      <p class="motto" data-i18n="motto">내 Mac에서 녹음하고, 내 Mac에서 분석하고, 내 Mac에 보관합니다.</p>
+      <p data-i18n="intro">KookaburraMe는 회원가입 없이 사용할 수 있는 Mac용 녹음·전사 앱입니다. 이 방침은 이강희가 제공하는 KookaburraMe에서 어떤 정보를 어떻게 처리하는지, 사용자가 어디에서 그 정보를 관리하고 삭제할 수 있는지 설명합니다.</p>
+    </div>
+    <nav class="contents" data-i18n-aria-label="tocLabel" aria-label="개인정보 처리방침 목차">
+      <h2 data-i18n="contents">목차</h2>
+      <ol>
+        <li><a href="#principles" data-i18n="principles">개인정보 보호 원칙</a></li>
+        <li><a href="#on-device" data-i18n="onDevice">Mac에서 처리하는 정보</a></li>
+        <li><a href="#access" data-i18n="access">접근 권한과 Mac 화면에 표시되는 정보</a></li>
+        <li><a href="#services" data-i18n="services">인터넷 연결과 외부 서비스</a></li>
+        <li><a href="#deletion" data-i18n="deletion">보관 기간과 삭제 방법</a></li>
+        <li><a href="#contact" data-i18n="contact">고객 지원과 개인정보 관련 요청</a></li>
+        <li><a href="#changes" data-i18n="changes">처리방침 변경</a></li>
+      </ol>
+    </nav>
+    <article data-i18n-aria-label="policyLabel" aria-label="개인정보 처리방침 본문">
+      <section id="principles">
+        <h2>1. <span data-i18n="principles">개인정보 보호 원칙</span></h2>
+        <ul>
+          <li data-i18n="account">KookaburraMe 계정을 만들지 않아도 녹음하고 전사할 수 있습니다.</li>
+          <li data-i18n="collection">운영자는 사용자의 녹음과 전사 내용을 개발자 서버에 수집하거나 보관하지 않습니다.</li>
+          <li data-i18n="training">운영자는 녹음, 전사, 요약을 포함한 사용자 데이터를 AI 모델 학습에 사용하지 않습니다.</li>
+          <li data-i18n="tracking">광고나 사용자 행동 추적을 위한 SDK를 앱에 넣지 않습니다.</li>
+          <li data-i18n="sharing">사용자가 외부로 보낼 자료와 전송 대상을 선택합니다. 자동 연동은 사용자가 켜고 끌 수 있습니다.</li>
+          <li data-i18n="control">사용자는 자신의 Mac에서 보관함 자료를 직접 관리하고 삭제할 수 있습니다.</li>
+        </ul>
+      </section>
+      <section id="on-device">
+        <h2>2. <span data-i18n="onDevice">Mac에서 처리하는 정보</span></h2>
+        <p data-i18n="processing">녹음, 전사, 화자 구분, AI 요약과 의미 검색은 사용자의 Mac에서 처리합니다. 필요한 모델을 설치한 후에는 인터넷에 연결하지 않아도 이 기능들을 사용할 수 있습니다.</p>
+        <dl>
+          <div>
+            <dt data-i18n="recording">녹음과 가져오기</dt>
+            <dd data-i18n="audio">마이크 음성, Mac에서 재생되는 소리 또는 가져온 오디오를 제목, 녹음 일시, 길이와 함께 보관합니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="transcripts">자막과 전사</dt>
+            <dd data-i18n="transcriptData">음성을 글로 변환하고 발언 시각과 화자를 구분합니다. 보관함에는 전사 원문과 사용자가 수정한 내용을 저장합니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="ai">AI 요약과 검색</dt>
+            <dd data-i18n="aiData">전사에서 요약, 안건, 할 일 후보를 만들고, 관련 내용을 찾을 수 있도록 검색용 색인과 문장의 의미를 나타내는 수치를 저장합니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="notes">노트와 업무 관리</dt>
+            <dd data-i18n="noteData">사용자가 작성하거나 저장한 노트, 스크린샷, 발췌, 프로젝트, 담당자와 기한 등을 관리합니다.</dd>
+          </div>
+        </dl>
+        <p data-i18n="library">기본 녹음 보관함은 <code>~/Library/Application Support/KookaburraMe/Recordings</code>입니다. 오디오 파일을 가져오면 보관함에 사본을 만듭니다. Mac을 여러 사람이 함께 쓴다면 사용자 계정을 구분하고, 자리를 비울 때는 화면을 잠가 주세요.</p>
+        <h3 data-i18n="voices">화자 이름과 목소리 인식</h3>
+        <p data-i18n="voiceScope">한 녹음에서 누가 언제 말했는지 구분하는 기능과, 다른 녹음에서 같은 사람을 알아보는 기능은 처리하는 정보가 다릅니다.</p>
+        <p data-i18n="voiceFeatures"><strong>화자에게 이름을 직접 지정하면 이후 녹음에서도 같은 목소리를 찾는 데 그 사람의 음성이 사용될 수 있습니다.</strong> 화자 인식 모델이 설치되어 있고 혼자 말한 구간이 충분하면 앱이 음성의 특징을 수치로 변환해 Mac 보관함에 저장합니다. 이전에 이름을 지정한 녹음도 대상이 될 수 있습니다. 이 정보는 녹음 간에 화자를 연결하는 데 사용합니다.</p>
+        <p data-i18n="permission">다른 사람의 대화를 녹음하거나 목소리로 그 사람을 알아보는 기능을 사용할 때는 목적과 이용 범위를 알리고 필요한 동의와 권한을 확인해 주세요.</p>
+      </section>
+      <section id="access">
+        <h2>3. <span data-i18n="access">접근 권한과 Mac 화면에 표시되는 정보</span></h2>
+        <p data-i18n="inputs">기본 녹음 입력은 <strong>마이크와 시스템 오디오</strong>입니다. 한쪽만 녹음하려면 녹음 전에 입력을 변경하세요. 창을 닫아도 녹음은 계속되므로 끝낼 때는 <strong>녹음 종료</strong>를 선택하세요.</p>
+        <p data-i18n="permissions">화면을 캡처해 노트에 넣을 때는 화면 기록 권한을, Apple 미리 알림에 할 일을 등록할 때는 미리 알림 접근 권한을 요청합니다. Mac의 <strong>시스템 설정 → 개인정보 보호 및 보안</strong>에서 권한을 변경할 수 있습니다. 권한을 끄면 해당 기능의 사용이 제한되며, 이미 저장한 자료는 그대로 남습니다.</p>
+        <p data-i18n="spotlight"><strong>녹음 제목과 전사 전문은 macOS의 Spotlight 검색 색인에 등록됩니다.</strong> 앱을 열지 않아도 Mac에서 전사 내용이 검색될 수 있습니다. 위젯에는 최근 녹음의 제목과 날짜가, 전사 완료 알림에는 녹음 제목이 표시될 수 있습니다. 화면을 공유할 때 이 점에 유의해 주세요. 이미 표시된 알림은 녹음을 삭제한 뒤에도 알림 센터에 남을 수 있습니다.</p>
+      </section>
+      <section id="services">
+        <h2>4. <span data-i18n="services">인터넷 연결과 외부 서비스</span></h2>
+        <h3 data-i18n="downloads">AI 모델 다운로드</h3>
+        <p data-i18n="downloadData">모델을 설치할 때 Mac이 Hugging Face 등 모델 배포처에 필요한 파일을 요청합니다. 이 과정에서 배포처는 IP 주소, 요청 시각, 요청한 모델 파일 정보 등을 받을 수 있습니다. 모델을 다운로드하기 위해 녹음, 전사, 요약이나 검색어를 보내지 않습니다.</p>
+        <h3 data-i18n="exports">사용자가 선택하는 내보내기와 연동</h3>
+        <p data-i18n="exportInfo">외부 서비스에 연결하면 해당 서비스의 계정이나 접근 권한이 필요할 수 있습니다. 내보내기 전에 대상 계정과 공유 설정을 확인해 주세요. 외부 서비스에 저장된 사본의 보관과 삭제에는 해당 서비스의 정책과 사용자 설정이 적용됩니다.</p>
+        <dl>
+          <div>
+            <dt data-i18n="gmail">Gmail 초안</dt>
+            <dd data-i18n="gmailData"><strong>Gmail에 초안 저장</strong>을 누르면 제목, 선택한 요약 또는 전사 본문과 선택한 전사 첨부파일을 Mac에서 Google로 직접 보냅니다. 녹음 원본은 첨부하지 않습니다. 받는 사람 지정과 발송은 사용자가 Gmail에서 직접 합니다.</dd>
+          </div>
+          <div>
+            <dt>Notion</dt>
+            <dd data-i18n="notionData"><strong>Notion으로 보내기</strong>를 누르면 선택한 워크스페이스의 개인 영역에 새 페이지를 만듭니다. 녹음 제목과 일시, 전사, 화자 이름과 발언 시각, 저장된 요약이 포함될 수 있습니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="apple">Apple 메모 및 미리 알림</dt>
+            <dd data-i18n="appleData">메모에는 내보낸 전사 내용을, 미리 알림에는 할 일 제목과 기한 등을 저장합니다. 계정 설정에 따라 다른 기기와 동기화될 수 있습니다. 공유 목록의 참여자는 제목, 기한과 추가한 메모를 볼 수 있습니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="iphone">iPhone 연결 기능이 포함된 버전</dt>
+            <dd data-i18n="iphoneData">사용자가 연결을 승인한 iPhone에서 녹음과 공유한 할 일 등을 받습니다. 미리 알림 자동 등록, 상세 메모 추가 또는 완료 상태 연동을 켜면 선택한 설정에 따라 이후 항목에 적용됩니다. 수신을 끄거나 연결을 해제해도 이미 받은 녹음은 유지됩니다.</dd>
+          </div>
+        </dl>
+        <h3 data-i18n="credentials">Google 및 Notion 연결 정보</h3>
+        <p data-i18n="googleUse"><strong>Google 계정</strong>을 연결하면 앱은 초안을 저장할 계정의 이메일 주소를 조회합니다. Google의 초안 관리 권한(<code>gmail.compose</code>)에는 메일 발송도 포함되지만, 앱은 메일을 발송하거나 받은편지함과 주소록을 조회하지 않습니다. 앱은 Google에서 받은 정보를 계정 연결 및 해제, 저장 계정 확인과 초안 생성에만 사용합니다. Google 사용자 정보의 이용과 다른 앱으로의 전달에는 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>의 제한적 사용 요건이 적용됩니다.</p>
+        <p data-i18n="googleDisconnect">Google 연결 설정, 계정 주소와 갱신 토큰은 Mac 키체인에 보관합니다. <strong>연결 해제</strong>를 선택하면 Mac에 저장한 인증 정보를 삭제하고 Google에 접근 권한 철회를 요청합니다. <a href="https://myaccount.google.com/connections">Google 계정의 연결 관리</a>에서도 권한을 확인하고 취소할 수 있습니다. 직접 선택한 설정 파일과 Gmail에 저장한 초안은 별도로 삭제해야 합니다.</p>
+        <p data-i18n="notionDisconnect"><strong>Notion</strong>의 개인 액세스 토큰은 페이지 생성 후 Mac 키체인에 저장합니다. <strong>연결 해제</strong>를 선택하면 Mac에 저장한 토큰이 삭제됩니다. 토큰 자체를 폐기하려면 <a href="https://www.notion.so/developers/tokens">Notion 개발자 포털</a>에서 취소하세요. 이미 만든 페이지는 Notion에서 관리할 수 있습니다.</p>
+      </section>
+      <section id="deletion">
+        <h2>5. <span data-i18n="deletion">보관 기간과 삭제 방법</span></h2>
+        <p data-i18n="retention">보관함 자료는 사용자가 직접 삭제할 때까지 Mac에 보관하는 것이 기본입니다. <strong>녹음을 삭제해도 별도로 저장한 항목은 남을 수 있습니다.</strong></p>
+        <dl>
+          <div>
+            <dt data-i18n="trash">앱에서 녹음을 휴지통으로 이동</dt>
+            <dd data-i18n="trashData">오디오는 Mac 휴지통으로 이동합니다. 앱은 연결된 전사 원문과 수정본, 요약, 화자 지정 정보, 노트, 스크린샷과 미등록 할 일을 삭제합니다. 오디오를 복원해도 삭제된 전사와 요약 등은 복원되지 않습니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="removeSpeaker">등록 화자 삭제</dt>
+            <dd data-i18n="removeSpeakerData"><strong>화자 → 해당 이름 옆 ··· → 화자 삭제</strong>에서 등록 이름과 자동 인식용 음성 정보를 삭제합니다. 녹음 파일과 전사 내용은 유지됩니다.</dd>
+          </div>
+          <div>
+            <dt data-i18n="removeTasks">저장한 발췌나 업무 삭제</dt>
+            <dd data-i18n="removeTasksData">녹음을 삭제해도 등록 화자, 등록한 할 일과 안건, 별도로 저장한 발췌와 그 안의 읽기 전용 메모는 남습니다. 각 항목을 따로 삭제하거나 발췌의 <strong>저장 해제</strong>를 선택하세요.</dd>
+          </div>
+          <div>
+            <dt data-i18n="removeModels">AI 모델 삭제</dt>
+            <dd data-i18n="removeModelsData">모델 파일을 삭제해도 기존 녹음, 전사와 요약은 남습니다. 의미 검색을 꺼도 이미 만든 검색 색인은 남습니다.</dd>
+          </div>
+        </dl>
+        <p data-i18n="copies">오디오를 Mac 휴지통에서도 지우려면 휴지통을 비우세요. 가져오기 전의 원본 파일, 내보낸 파일, 외부 서비스에 저장한 사본과 별도로 만든 백업은 각각 저장한 곳에서 삭제해야 합니다.</p>
+      </section>
+      <section id="contact">
+        <h2>6. <span data-i18n="contact">고객 지원과 개인정보 관련 요청</span></h2>
+        <p data-i18n="support">KookaburraMe에는 운영자가 사용자의 Mac 보관함을 원격으로 열어 보는 기능이 없습니다. 오류를 문의할 때는 앱과 macOS 버전, 문제가 발생한 상황을 알려 주세요. 녹음, 전사, 인증 정보는 보내지 마세요. 화면이나 오류 기록을 첨부할 때는 이름, 파일 경로와 대화 내용 등 개인정보를 먼저 가려 주세요.</p>
+        <p data-i18n="supportRetention">운영자는 문의에 답하고 문제를 해결하기 위해 회신용 이메일 주소, 문의 내용과 사용자가 직접 보낸 첨부자료를 처리합니다. 문의 처리 완료 후 이메일과 첨부파일의 보관 기간은 아직 확정되지 않았습니다.</p>
+        <p data-i18n="rights">본인 또는 법정대리인은 운영자가 보유한 개인정보의 열람, 정정, 삭제, 처리 정지 또는 동의 철회를 아래 연락처로 요청할 수 있습니다. 운영자는 요청에 필요한 범위에서 본인이나 대리인의 권한을 확인하고 처리 결과를 안내합니다.</p>
+        <dl>
+          <div>
+            <dt data-i18n="operator">운영자</dt>
+            <dd lang="ko">이강희</dd>
+          </div>
+          <div>
+            <dt data-i18n="officer">개인정보 보호책임자 또는 담당 부서</dt>
+            <dd data-i18n="same">상동</dd>
+          </div>
+          <div>
+            <dt data-i18n="email">이메일</dt>
+            <dd><a href="mailto:tomcatguru@gmail.com">tomcatguru@gmail.com</a></dd>
+          </div>
+        </dl>
+      </section>
+      <section id="changes">
+        <h2>7. <span data-i18n="changes">처리방침 변경</span></h2>
+        <p data-i18n="updates">처리하는 정보, 이용 목적이나 연동 방식 등이 바뀌면 변경 내용과 시행일을 이 페이지에 안내합니다. 별도 동의가 필요한 경우에는 변경된 방식으로 정보를 처리하기 전에 동의를 받습니다.</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <p>Copyright © 2026 KookaburraMe. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="home">KookaburraMe 홈</a>
+        <a href="#top" data-i18n="top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

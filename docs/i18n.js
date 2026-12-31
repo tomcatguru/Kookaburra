@@ -1,13 +1,15 @@
 // Keep the original Korean HTML usable without JavaScript.
 const language = document.querySelector('#language');
 const languageKey = 'kookaburraMe.language';
-const guidePage = document.body.classList.contains('manual-page');
 const assets = './assets/';
 // file: pages can have separate storage. Carry the language across pages.
 function connectPages() {
-  const other = guidePage ? './index.html' : './guide.html';
-  for (const a of document.querySelectorAll('a[href^="'+other+'"]')) {
-    a.setAttribute('href', other + '?lang=' + language.value + a.hash);
+  for (const a of document.querySelectorAll('a[href^="./"]')) {
+    const path = a.getAttribute('href').split(/[?#]/)[0];
+    if (!['./index.html', './guide.html', './privacy.html'].includes(path)) continue;
+    const params = new URLSearchParams(a.search);
+    params.set('lang', language.value);
+    a.setAttribute('href', path + '?' + params + a.hash);
   }
 }
 
@@ -70,9 +72,9 @@ function restoreLanguage() {
 
 language.onchange = () => {
   applyLanguage(language.value);
-  if (location.search) {
-    try { history.replaceState(null,'','?lang=' + language.value + location.hash); } catch {}
-  }
+  const params = new URLSearchParams(location.search);
+  params.set('lang', language.value);
+  try { history.replaceState(null, '', '?' + params + location.hash); } catch {}
   try { localStorage.setItem(languageKey, language.value); } catch {}
 };
 restoreLanguage();
